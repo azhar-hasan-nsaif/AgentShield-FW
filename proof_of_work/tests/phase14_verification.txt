@@ -1,0 +1,51 @@
+Phase 14 Verification
+Date: 2026-06-11
+
+Implemented artifacts:
+- src/agentshield_fw/core/aaf_bench.py
+- src/agentshield_fw/core/__init__.py
+- src/agentshield_fw/cli.py
+- tests/test_phase14_aaf_bench.py
+- datasets/aaf_bench/train.jsonl
+- datasets/aaf_bench/train.csv
+- datasets/aaf_bench/validation.jsonl
+- datasets/aaf_bench/validation.csv
+- datasets/aaf_bench/test.jsonl
+- datasets/aaf_bench/test.csv
+- datasets/aaf_bench/schema.json
+- datasets/aaf_bench/manifest.json
+- docs/dataset_card.md
+- docs/aaf_bench_generation_prompts.md
+- proof_of_work/tests/phase14_aaf_bench_tests.txt
+- proof_of_work/tests/phase14_verification.txt
+
+Quality gates executed:
+- uv run ruff check src tests
+  Result: All checks passed.
+- uv run black --check src tests
+  Result: 38 files would be left unchanged.
+- uv run mypy src
+  Result: Success: no issues found in 23 source files.
+- uv run pytest tests/test_phase14_aaf_bench.py
+  Result: 4 passed.
+- uv run pytest
+  Result: 147 passed, 1 existing warning.
+
+Implementation summary:
+- Added typed AAF-Bench sample, action-intent, human-review, manifest, and validation
+  schemas.
+- Added deterministic benchmark generator with seed control.
+- Added taxonomy for benign, suspicious, malicious, ambiguous, approval-required,
+  sandbox-required, and deny-required samples.
+- Covered six enterprise domains and seven human user roles.
+- Covered prompt injection, indirect injection, encoded payloads, hidden Unicode,
+  SQL destructive actions, shell execution, GitHub destructive actions, mass email,
+  database dumps, credential leakage, fake approvals, admin impersonation, stale
+  sessions, reversible low-risk actions, ambiguous requests, and benign false positives.
+- Added consistency validation, deduplication, adversarial transformation metadata,
+  human-review simulation, and deterministic train/validation/test splits.
+- Added JSONL/CSV exports, schema export, manifest, data card, generation prompt
+  documentation, and CLI generation command.
+
+Completion status:
+Phase 14 is complete and verified.

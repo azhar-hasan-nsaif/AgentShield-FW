@@ -1,0 +1,16 @@
+{
+  "services": [
+    "api",
+    "dashboard",
+    "postgres",
+    "redis"
+  ],
+  "required_services": [
+    "api",
+    "dashboard",
+    "postgres",
+    "redis"
+  ],
+  "missing_services": [],
+  "passed": true
+}

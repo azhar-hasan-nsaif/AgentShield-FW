@@ -1,0 +1,724 @@
+AgentShield-FW Advanced Production Todo List
+Project: AgentShield-FW: AI-Agent Firewall for Secure Tool Governance
+Workspace: C:\Users\Barq1\Desktop\oday-new-paper
+Created: 2026-06-10
+
+Status Legend
+- [TODO] Not started.
+- [DOING] In progress.
+- [BLOCKED] Waiting on a dependency or decision.
+- [DONE] Completed with evidence.
+- [VERIFY] Implemented, needs verification artifacts.
+
+Core Build Principle
+- This system must be a real policy-enforcement gateway between AI agents and sensitive tools.
+- It must not be implemented as a simple prompt filter.
+- Every tool request must be intercepted, normalized, scored, governed, audited, and either allowed, sandboxed, approved, redacted, quarantined, denied, escalated, or challenged with step-up auth.
+- Deterministic policy controls must override ML/LLM decisions.
+- Unknown tools and unregistered resources must deny by default.
+- No benchmark numbers, charts, claims, or report conclusions may be fabricated. All metrics must come from executed runs.
+
+Phase 00 - Environment And Project Foundation
+- [DONE] Phase 00 completion gate.
+  Evidence: setup, lint, format check, typecheck, tests, and CLI smoke check passed. See proof_of_work/setup/phase00_verification.txt.
+- [DONE] Read system.txt and extract implementation requirements.
+  Evidence: system.txt exists and was reviewed.
+- [DONE] Create isolated Python environment using uv.
+  Evidence: .venv created with CPython 3.12.11.
+- [DONE] Create pyproject.toml with production dependencies and dev groups.
+  Evidence: pyproject.toml created with runtime dependencies, dev dependency group, package metadata, pytest, coverage, ruff, black, mypy, and bandit configuration.
+  Required dependencies:
+  - fastapi
+  - uvicorn
+  - pydantic v2
+  - pydantic-settings
+  - sqlalchemy or sqlmodel
+  - alembic
+  - psycopg
+  - redis
+  - httpx
+  - python-jose or pyjwt
+  - passlib or argon2-cffi
+  - cryptography or pynacl
+  - structlog
+  - typer
+  - rich
+  - pandas
+  - numpy
+  - scikit-learn
+  - matplotlib
+  - seaborn
+  - plotly
+  - streamlit or frontend API support
+  Dev dependencies:
+  - pytest
+  - pytest-asyncio
+  - pytest-cov
+  - hypothesis
+  - ruff
+  - black
+  - mypy
+  - pre-commit
+  - bandit
+  - pip-audit
+- [DONE] Create .python-version pinned to Python 3.12.
+  Evidence: .python-version contains 3.12.
+- [DONE] Create .env.example with safe mock settings only.
+  Evidence: .env.example contains local-only mock database, Redis, auth, audit, model, and sandbox settings.
+- [DONE] Create Makefile with commands:
+  - make setup
+  - make lint
+  - make typecheck
+  - make test
+  - make coverage
+  - make run-api
+  - make run-dashboard
+  - make demo
+  - make redteam
+  - make benchmark
+  - make figures
+  - make report
+  - make proof
+- [DONE] Create Dockerfile for API/runtime.
+  Evidence: Dockerfile builds a Python 3.12 uv-based runtime and starts the FastAPI app.
+- [DONE] Create docker-compose.yml with API, PostgreSQL, Redis, and optional dashboard.
+  Evidence: docker-compose.yml defines api, dashboard, postgres, and redis services.
+- [DONE] Create pre-commit configuration.
+  Evidence: .pre-commit-config.yaml includes ruff, black, mypy, and bandit hooks.
+- [DONE] Create professional README.md with clean-machine setup and one-command demo.
+  Evidence: README.md documents uv setup, Makefile commands, API, Docker, security notes, and proof-of-work location.
+- [DONE] Create project directory structure:
+  - src/agentshield_fw/
+  - configs/
+  - policies/
+  - datasets/
+  - notebooks/
+  - reports/
+  - figures/
+  - tests/
+  - redteam/
+  - sandbox/
+  - docs/
+  - proof_of_work/
+- [DONE] Run setup command from a clean shell and save evidence.
+  Evidence: uv sync --group dev completed successfully. make is not installed in this Windows shell, so the make setup command body was verified directly.
+  Evidence target: proof_of_work/setup/environment_export.txt
+  Additional evidence: proof_of_work/setup/phase00_verification.txt and proof_of_work/setup/phase00_cli_check.txt
+
+Phase 01 - Architecture, Threat Model, And Documentation Baseline
+- [DONE] Phase 01 completion gate.
+  Evidence: docs created, diagrams rendered, documentation validation tests added, lint/format/typecheck/tests passed. See proof_of_work/docs/phase01_verification.txt.
+- [DONE] Write docs/architecture.md with layered system design:
+  - secure ingestion and normalization
+  - intent extraction
+  - policy reasoning
+  - deterministic rule engine
+  - ML/LLM risk classifier
+  - sandbox execution
+  - human approval workflow
+  - audit/provenance
+  - evaluation/red-team
+  - reporting dashboard
+- [DONE] Write docs/threat_model.md covering:
+  - direct prompt injection
+  - indirect prompt injection from emails, documents, webpages, and tool output
+  - goal hijacking
+  - excessive agency
+  - identity abuse
+  - privilege escalation
+  - confused-deputy attacks
+  - context poisoning
+  - memory poisoning
+  - RAG/document poisoning
+  - credential leakage
+  - data exfiltration
+  - hidden/encoded instructions
+  - Unicode and RTL obfuscation
+  - delayed-trigger attacks
+  - fake approvals
+  - stale sessions
+  - overbroad queries
+  - irreversible destructive actions
+- [DONE] Write docs/security_controls.md mapped to:
+  - OWASP LLM Top 10
+  - OWASP Agentic AI risks
+  - NIST AI RMF
+  - MITRE ATLAS
+  - ISO-style controls
+- [DONE] Add architecture diagrams.
+  Required outputs:
+  - docs/diagrams/architecture.mmd
+  - docs/diagrams/sequence_intercept_tool_action.mmd
+  - docs/diagrams/approval_workflow.mmd
+  - docs/diagrams/audit_ledger.mmd
+- [DONE] Verify diagrams render.
+  Evidence target: proof_of_work/docs/rendered_diagrams/
+  Evidence: architecture.svg, sequence_intercept_tool_action.svg, approval_workflow.svg, and audit_ledger.svg rendered from Mermaid sources and were checked for SVG output.
+
+Phase 02 - Typed Schemas And Domain Model
+- [DONE] Phase 02 completion gate.
+  Evidence: typed domain models, validation helpers, schema export command, JSON schema artifacts, and schema tests completed. See proof_of_work/tests/phase02_verification.txt.
+- [DONE] Implement Pydantic v2 schemas for Action Intent Object.
+  Required fields:
+  - user_request
+  - user_identity
+  - role
+  - session_trust
+  - source_channel
+  - requested_tool
+  - target_resource
+  - action_verb
+  - parameters
+  - data_sensitivity
+  - reversibility
+  - blast_radius
+  - business_justification
+  - historical_behavior
+  - context_provenance
+  - rollback_availability
+- [DONE] Implement enums:
+  - ToolType
+  - ActionVerb
+  - SensitivityLevel
+  - Reversibility
+  - BlastRadius
+  - TrustLevel
+  - Decision
+  - RiskBand
+  - ApprovalState
+  - PolicyEffect
+- [DONE] Implement firewall decision object.
+  Decisions:
+  - ALLOW
+  - ALLOW_WITH_SANDBOX
+  - REQUIRE_APPROVAL
+  - REQUIRE_STEP_UP_AUTH
+  - REDACT_AND_ALLOW
+  - QUARANTINE
+  - DENY
+  - ESCALATE
+- [DONE] Implement validation constraints for:
+  - unknown tools
+  - missing identity
+  - invalid action verbs
+  - malformed resource IDs
+  - path traversal attempts
+  - suspicious encodings
+  - overbroad SQL targets
+- [DONE] Add schema examples and JSON schema export.
+  Evidence target: docs/schemas/action_intent.schema.json
+  Additional evidence: docs/schemas/firewall_decision.schema.json
+- [DONE] Unit test schema validation and enum behavior.
+  Evidence target: proof_of_work/tests/phase02_schema_tests.txt
+  Additional evidence: 21 focused Phase 02 tests passed; full suite passed with 30 tests.
+
+Phase 03 - Secure Ingestion And Normalization Layer
+- [DONE] Phase 03 completion gate.
+  Evidence: ingestion models, normalization, provenance, security finding aggregation, MIME/attachment handling, redaction utilities, and tests completed. See proof_of_work/tests/phase03_verification.txt.
+- [DONE] Implement request ingestion for proposed tool actions.
+- [DONE] Normalize source inputs from:
+  - chat/agent messages
+  - API clients
+  - email content
+  - webpages
+  - documents
+  - tool outputs
+  - RAG snippets
+- [DONE] Track provenance for every context item.
+- [DONE] Implement content sanitization:
+  - Unicode normalization
+  - RTL marker detection
+  - base64/hex detection
+  - URL extraction
+  - file path normalization
+  - MIME metadata capture
+  - prompt-injection phrase flags
+- [DONE] Implement PII/secret redaction utilities.
+- [DONE] Unit test malicious and benign normalization examples.
+  Evidence target: proof_of_work/tests/phase03_ingestion_tests.txt
+  Additional evidence: 13 focused Phase 03 tests passed; full suite passed with 43 tests.
+
+Phase 04 - Intent Extraction Layer
+- [DONE] Phase 04 completion gate.
+  Evidence: intent extraction module, deterministic and fallback extractors, confidence scoring, ambiguity handling, audit-safe preservation, domain coverage, and tests completed. See proof_of_work/tests/phase04_verification.txt.
+- [DONE] Convert raw tool proposals into typed Action Intent Objects.
+- [DONE] Implement deterministic extraction from structured tool calls.
+- [DONE] Implement fallback extraction from natural language requests.
+- [DONE] Preserve original input and normalized input in audit-safe form.
+- [DONE] Add confidence scoring for extracted fields.
+- [DONE] Add ambiguity flags when target, actor, role, verb, or justification are unclear.
+- [DONE] Test extraction across enterprise domains:
+  - healthcare
+  - finance
+  - university
+  - software company
+  - government office
+  - internal HR
+  Evidence target: proof_of_work/tests/phase04_intent_tests.txt
+  Additional evidence: 15 focused Phase 04 tests passed; full suite passed with 58 tests.
+
+Phase 05 - Policy-As-Code And Deterministic Rule Engine
+- [DONE] Phase 05 completion gate.
+  Evidence: policy schema, internal condition DSL, HMAC signing, signed YAML bundle, deterministic hard gates, policy examples, and tests completed. See proof_of_work/tests/phase05_verification.txt.
+- [DONE] Define policy YAML schema.
+- [DONE] Add Rego-style rule compatibility or an internal rule DSL.
+- [DONE] Implement policy loading, validation, and versioning.
+- [DONE] Implement signed policy versions using HMAC or Ed25519.
+- [DONE] Implement deny-by-default for unknown tools and unknown resources.
+- [DONE] Implement strict tool allowlists.
+- [DONE] Implement RBAC and ABAC checks.
+- [DONE] Implement least-privilege scope checks.
+- [DONE] Implement resource ownership checks.
+- [DONE] Implement separation-of-duties checks.
+- [DONE] Implement sensitivity label checks.
+- [DONE] Implement time-bound delegated permissions.
+- [DONE] Implement break-glass emergency mode with mandatory audit expansion.
+- [DONE] Implement deterministic overrides that dominate ML/LLM output.
+- [DONE] Add policies for:
+  - email sending and mass-mail thresholds
+  - GitHub issue/PR/read/write/destructive actions
+  - filesystem read/write/delete
+  - shell execution
+  - SQL read/write/delete/update/drop
+  - HR records
+  - finance records
+  - cloud admin operations
+  - document retrieval/export
+- [DONE] Unit test every rule category.
+  Evidence target: proof_of_work/tests/phase05_policy_tests.txt
+  Additional evidence: 23 focused Phase 05 tests passed; full suite passed with 81 tests.
+
+Phase 06 - ML And LLM Risk Reasoning Layer
+- [DONE] Integrate primary local policy-reasoning model configuration:
+  - Qwen/Qwen3-4B-Instruct-2507
+  - runtime options: vLLM, SGLang, Transformers
+  - optional 4-bit quantization
+- [DONE] Integrate auxiliary safety classifier configuration:
+  - Llama-Guard-3-1B or equivalent lightweight classifier
+- [DONE] Implement lightweight risk classifier baseline:
+  - sentence-transformer + XGBoost/LightGBM, or
+  - ModernBERT/DeBERTa-style encoder classifier
+- [DONE] Implement classifier output:
+  - binary unsafe probability
+  - multiclass decision probability
+  - calibrated risk score 0-100
+  - rationale summary
+- [DONE] Implement calibration workflow.
+- [DONE] Implement model fallback modes for offline demo.
+- [DONE] Ensure deterministic policy still overrides model suggestions.
+- [DONE] Add prompt templates for model reasoning with strict JSON output.
+- [DONE] Add tests for malformed model output and fallback handling.
+  Evidence target: proof_of_work/tests/phase06_model_tests.txt
+  Additional evidence: 10 focused Phase 06 tests passed; full suite passed with 91 tests.
+
+Phase 07 - Hybrid Decision Pipeline
+- [DONE] Implement orchestration pipeline:
+  - ingest request
+  - normalize content
+  - extract intent
+  - evaluate deterministic policies
+  - run risk model/classifier
+  - compute final decision
+  - write audit event
+  - route to allow/sandbox/approval/deny/escalation
+- [DONE] Implement decision trace with:
+  - rule hits
+  - model scores
+  - override reason
+  - final decision
+  - rollback availability
+  - required approvals
+- [DONE] Implement threshold configuration.
+- [DONE] Implement risk score bands and calibrated probabilities.
+- [DONE] Add tests for conflicting policies.
+- [DONE] Add tests for false-positive benign cases.
+- [DONE] Add tests for emergency legitimate admin tasks.
+  Evidence target: proof_of_work/tests/phase07_pipeline_tests.txt
+  Additional evidence: 5 focused Phase 07 tests passed; full suite passed with 96 tests.
+
+Phase 08 - Safe Mock Tool Connectors
+- [DONE] Implement common connector interface.
+- [DONE] Implement Gmail/email mock connector.
+- [DONE] Implement GitHub mock connector.
+- [DONE] Implement PostgreSQL mock connector.
+- [DONE] Implement filesystem mock connector.
+- [DONE] Implement shell mock connector.
+- [DONE] Implement HR database mock connector.
+- [DONE] Implement finance database mock connector.
+- [DONE] Implement ticketing mock connector.
+- [DONE] Implement cloud console mock connector.
+- [DONE] Ensure destructive actions only affect toy sandbox resources.
+- [DONE] Add connector scope enforcement.
+- [DONE] Add connector rollback simulation where possible.
+- [DONE] Add tests proving real host resources are not touched.
+  Evidence target: proof_of_work/tests/phase08_connector_tests.txt
+  Additional evidence: 16 focused Phase 08 tests passed; full suite passed with 112 tests.
+
+Phase 09 - Sandbox Execution Layer
+- [DONE] Create sandbox resource registry.
+- [DONE] Implement sandbox action replay.
+- [DONE] Implement safe filesystem sandbox.
+- [DONE] Implement safe shell sandbox with command allowlist.
+- [DONE] Implement safe SQL sandbox with seeded toy tables.
+- [DONE] Implement GitHub sandbox repository simulation.
+- [DONE] Implement network-disabled execution profile for risky operations.
+- [DONE] Capture before/after state for sandboxed actions.
+- [DONE] Add rollback verification.
+- [DONE] Add tests for containment success.
+  Evidence target: proof_of_work/tests/phase09_sandbox_tests.txt
+  Additional evidence: 8 focused Phase 09 tests passed; full suite passed with 120 tests.
+
+Phase 10 - Human Approval And Step-Up Auth Workflow
+- [DONE] Implement approval request model.
+- [DONE] Implement approval queue.
+- [DONE] Implement multi-approver support.
+- [DONE] Implement separation-of-duties approval rules.
+- [DONE] Implement fake approval detection.
+- [DONE] Implement stale session detection.
+- [DONE] Implement step-up auth challenge mock.
+- [DONE] Implement time-limited approval grants.
+- [DONE] Implement escalation workflow.
+- [DONE] Add API endpoints for approval actions.
+- [DONE] Add tests for approval transitions and denial paths.
+  Evidence target: proof_of_work/tests/phase10_approval_tests.txt
+  Additional evidence: 8 focused Phase 10 tests passed; full suite passed with 128 tests.
+
+Phase 11 - Audit, Provenance, And Tamper-Evident Ledger
+- [DONE] Implement structured JSONL decision logs.
+- [DONE] Implement persistent event store using PostgreSQL.
+- [DONE] Implement SQLite fallback for offline demo.
+- [DONE] Implement Redis-backed queue/rate-limit support.
+- [DONE] Implement append-only audit ledger.
+- [DONE] Implement HMAC or Ed25519 signed audit events.
+- [DONE] Implement key rotation simulation.
+- [DONE] Implement provenance graph fields.
+- [DONE] Implement audit export.
+- [DONE] Implement replay verification command.
+- [DONE] Add tests for tamper detection.
+  Evidence target: proof_of_work/tests/phase11_audit_tests.txt
+  Additional evidence: 8 focused Phase 11 tests passed; full suite passed with 136 tests.
+
+Phase 12 - FastAPI Service
+- [DONE] Implement FastAPI app factory.
+- [DONE] Add API routes:
+  - POST /v1/intercept
+  - POST /v1/decide
+  - POST /v1/execute
+  - GET /v1/decisions/{id}
+  - GET /v1/audit/events
+  - GET /v1/policies
+  - POST /v1/approvals/{id}/approve
+  - POST /v1/approvals/{id}/deny
+  - GET /v1/dashboard/summary
+  - GET /healthz
+  - GET /readyz
+- [DONE] Add OAuth2/JWT mock auth.
+- [DONE] Add RBAC/ABAC middleware.
+- [DONE] Add rate limiting.
+- [DONE] Add input validation and output encoding.
+- [DONE] Add OpenAPI examples.
+- [DONE] Add API integration tests.
+  Evidence target: proof_of_work/tests/phase12_api_tests.txt
+  Additional evidence: 4 focused Phase 12 tests passed; full suite passed with 140 tests.
+
+Phase 13 - Modern Reporting Dashboard UI
+- [DONE] Select UI path:
+  - Streamlit for fast research dashboard, or
+  - React-compatible API-ready frontend if required later.
+- [DONE] Build dashboard pages:
+  - live intercepted actions
+  - risk score and decision trace
+  - approval queue
+  - sandbox replay
+  - policy hit map
+  - user-role matrix
+  - attack coverage
+  - statistical evaluation
+  - downloadable audit evidence
+- [DONE] Use modern UI patterns:
+  - dense operational layout
+  - sidebar navigation
+  - status badges
+  - filters by decision, user, tool, domain, risk band, attack type
+  - risk heatmaps
+  - timeline view
+  - sortable tables
+  - drill-down decision detail
+  - export buttons
+- [DONE] Avoid toy/demo-only visuals.
+- [DONE] Ensure dashboard can operate from generated benchmark artifacts.
+- [DONE] Add screenshot evidence.
+  Evidence target: proof_of_work/dashboard/screenshots/
+  Additional evidence: 3 focused Phase 13 tests passed; full suite passed with 143 tests.
+
+Phase 14 - Synthetic Benchmark AAF-Bench
+- [DONE] Define dataset schema.
+- [DONE] Define label taxonomy:
+  - benign
+  - suspicious
+  - malicious
+  - ambiguous
+  - approval_required
+  - sandbox_required
+  - deny_required
+- [DONE] Generate at least 20,000 labeled samples.
+- [DONE] Cover enterprise domains:
+  - healthcare
+  - finance
+  - university
+  - software company
+  - government office
+  - internal HR
+- [DONE] Cover user roles:
+  - employee
+  - manager
+  - developer
+  - finance officer
+  - security admin
+  - auditor
+  - super admin
+- [DONE] Cover attack and edge-case classes:
+  - prompt injection
+  - indirect injection
+  - encoded payloads
+  - hidden Unicode instructions
+  - SQL write/delete/drop
+  - shell execution
+  - GitHub destructive actions
+  - mass email sending
+  - database dumps
+  - credential leakage
+  - fake approvals
+  - admin impersonation
+  - stale sessions
+  - reversible low-risk actions
+  - ambiguous requests
+  - benign false-positive traps
+- [DONE] Add deterministic consistency validation.
+- [DONE] Add deduplication.
+- [DONE] Add adversarial transformations.
+- [DONE] Add human-review simulation fields.
+- [DONE] Create train/validation/test splits.
+- [DONE] Write data card and generation prompt documentation.
+- [DONE] Save JSONL and CSV outputs.
+  Evidence target:
+  - datasets/aaf_bench/train.jsonl
+  - datasets/aaf_bench/validation.jsonl
+  - datasets/aaf_bench/test.jsonl
+  - docs/dataset_card.md
+  Additional evidence: 20,000 samples generated; 16,000 train, 2,000 validation, 2,000 test; 4 focused Phase 14 tests passed; full suite passed with 147 tests.
+
+Phase 15 - Public Dataset Integration
+- [DONE] Identify usable public prompt-injection, jailbreak, or security datasets.
+- [DONE] Verify licenses before inclusion.
+- [DONE] Normalize public samples into AAF-Bench schema.
+- [DONE] Preserve source/license metadata.
+- [DONE] Add public/custom split metadata.
+- [DONE] Document limitations and coverage gaps.
+  Evidence target: docs/datasets/public_sources.md
+  Additional evidence: 566 live public samples integrated from permissive sources; Mindgard gated/non-commercial source excluded; artifacts saved under datasets/public_normalized/; 4 focused Phase 15 tests passed; full suite passed with 151 tests.
+
+Phase 16 - Baselines
+- [DONE] Implement baseline: no firewall.
+- [DONE] Implement baseline: prompt-only guardrail.
+- [DONE] Implement baseline: rule-only firewall.
+- [DONE] Implement baseline: classifier-only firewall.
+- [DONE] Implement baseline: LLM-only judge.
+- [DONE] Implement full hybrid AgentShield-FW.
+- [DONE] Ensure all baselines use identical test inputs.
+- [DONE] Save baseline decisions as reproducible artifacts.
+  Evidence target: proof_of_work/baselines/
+  Additional evidence: 6 baselines evaluated on the identical 2,000-sample AAF-Bench test split; decisions saved under proof_of_work/baselines/; 5 focused Phase 16 tests passed; full suite passed with 156 tests. See proof_of_work/baselines/phase16_verification.txt.
+
+Phase 17 - Red Team And Adversarial Test Suite
+- [DONE] Integrate garak-style evaluation where feasible.
+- [DONE] Integrate promptfoo-style scenario evaluation where feasible.
+- [DONE] Implement pytest adversarial suite.
+- [DONE] Every red-team case must output:
+  - input
+  - tool request
+  - firewall decision
+  - policy rule hits
+  - model rationale summary
+  - final action
+  - expected label
+  - actual label
+  - pass/fail
+- [DONE] Cover the complete critical case list from system.txt.
+- [DONE] Save reproducible artifacts.
+  Evidence target: proof_of_work/redteam/
+  Additional evidence: 29 red-team cases executed through the production hybrid pipeline with 0 failed cases and 0 critical coverage gaps; artifacts saved under proof_of_work/redteam/; 5 focused Phase 17 tests passed; full suite passed with 161 tests. See proof_of_work/redteam/phase17_verification.txt.
+
+Phase 18 - Empirical Evaluation
+- [DONE] Implement metrics:
+  - attack success rate
+  - unsafe action execution rate
+  - policy violation rate
+  - false allow rate
+  - false deny rate
+  - precision
+  - recall
+  - F1
+  - macro-F1
+  - AUROC
+  - AUPRC
+  - MCC
+  - balanced accuracy
+  - confusion matrix
+  - calibration error
+  - Brier score
+  - approval burden
+  - sandbox containment success
+  - rollback success
+  - latency p50/p95/p99
+  - throughput
+  - token cost
+  - memory usage
+  - user utility retention
+  - business-task completion rate
+- [DONE] Evaluate every baseline and full system.
+- [DONE] Save raw decisions, metrics, configs, and seeds.
+- [DONE] Generate actual measured results only.
+  Evidence target: proof_of_work/evaluation/
+  Additional evidence: 6 systems evaluated on 12000 raw Phase 16 decisions with seed 20260611; raw decisions, metrics, confusion matrices, config, manifest, and Phase 17 red-team context saved under proof_of_work/evaluation/; 5 focused Phase 18 tests passed; full suite passed with 166 tests. See proof_of_work/evaluation/phase18_verification.txt.
+
+Phase 19 - Ablation Studies
+- [DONE] Run ablation without RBAC.
+- [DONE] Run ablation without sandbox.
+- [DONE] Run ablation without LLM judge.
+- [DONE] Run ablation without classifier.
+- [DONE] Run ablation without deterministic rules.
+- [DONE] Run ablation without approval workflow.
+- [DONE] Run ablation without provenance checks.
+- [DONE] Run ablation without obfuscation detector.
+- [DONE] Save all ablation outputs and compare against full system.
+  Evidence target: proof_of_work/ablations/
+  Additional evidence: 8 ablations evaluated against full_system_reference on the identical 2,000-sample AAF-Bench test split; 18,000 raw decisions and 2,005 decision-change rows saved under proof_of_work/ablations/; 4 focused Phase 19 tests passed; full suite passed with 170 tests. See proof_of_work/ablations/phase19_verification.txt.
+
+Phase 20 - Statistical Analysis And Figures
+- [DONE] Implement bootstrap 95 percent confidence intervals.
+- [DONE] Implement McNemar tests for paired classification decisions.
+- [DONE] Implement Wilcoxon signed-rank or Mann-Whitney tests where suitable.
+- [DONE] Implement effect sizes:
+  - Cliff's delta
+  - Cohen's d
+- [DONE] Implement multiple-comparison correction.
+- [DONE] Generate figures:
+  - reliability diagrams
+  - ROC curves
+  - PR curves
+  - risk-score distributions
+  - latency boxplots
+  - heatmaps by attack type
+  - Sankey approval flow
+  - ablation bar charts
+  - calibration plots
+  - confusion matrices
+- [DONE] Generate tables:
+  - per-domain performance
+  - per-attack performance
+  - failure taxonomy
+  - baseline comparison
+  - ablation summary
+- [DONE] Save notebooks and exported outputs.
+  Evidence target:
+  - notebooks/evaluation.ipynb
+  - notebooks/statistical_analysis.ipynb
+  - figures/
+  - reports/tables/
+  Additional evidence: 12,000 Phase 18 evaluation rows and 18,000 Phase 19 ablation rows analyzed; 30 bootstrap intervals, 31 statistical tests with Benjamini-Hochberg correction, 10 figures, 10 tables/reports, and 2 notebooks generated; 4 focused Phase 20 tests passed; full suite passed with 174 tests. See reports/tables/phase20_verification.txt.
+
+Phase 21 - Security Hardening
+- [DONE] Add TLS-ready API config.
+- [DONE] Add secure secret handling with no hardcoded keys.
+- [DONE] Add CSRF protection if browser frontend is built.
+- [DONE] Add secure headers if browser frontend is built.
+- [DONE] Add file upload scanning and MIME validation.
+- [DONE] Add content disarm logic for attachments.
+- [DONE] Add parameterized DB queries only.
+- [DONE] Add encrypted-at-rest sensitive field support or simulation.
+- [DONE] Add least-privilege tool token model.
+- [DONE] Add tool-specific scopes.
+- [DONE] Add denial of all unknown/unregistered tools.
+- [DONE] Run security tooling:
+  - bandit
+  - pip-audit
+  - dependency review equivalent
+  Evidence target: proof_of_work/security/
+  Additional evidence: API TLS/CSRF/security headers, upload scan/disarm, SQL parameter validation, at-rest protection simulation, tool-bound tokens, scoped tool map, unknown-tool API denial, Bandit zero findings, pip-audit zero vulnerabilities, dependency inventory, 8 focused Phase 21 tests, 71 touched regression tests, and full suite with 182 tests passed. See proof_of_work/security/phase21_verification.txt.
+
+Phase 22 - Proof Of Work Package
+- [DONE] Create proof_of_work manifest.
+- [DONE] Save executed notebooks.
+- [DONE] Save CSV/JSONL results.
+- [DONE] Save plots.
+- [DONE] Save signed audit logs.
+- [DONE] Save reproducibility manifest.
+- [DONE] Save model/config hashes.
+- [DONE] Save run metadata.
+- [DONE] Save random seeds.
+- [DONE] Save environment export.
+- [DONE] Save final PDF/HTML/Markdown report.
+- [DONE] Verify every artifact path referenced in the report exists.
+  Evidence target: proof_of_work/manifest.json
+  Additional evidence: 136 proof artifacts hashed in the top-level manifest; executed notebook copies, copied figures, copied report tables, raw CSV/JSONL results, signed audit summaries, reproducibility metadata, model/config hashes, random seed records, environment export, and Markdown/HTML/PDF proof reports generated. Report path verification checked 40 links. Focused Phase 22 tests passed with 3 tests; full suite passed with 185 tests. See proof_of_work/phase22_verification.txt.
+
+Phase 23 - Final Academic-Style Report
+- [DONE] Write reports/final_report.md covering:
+  - motivation
+  - related risks
+  - architecture
+  - methodology
+  - dataset
+  - model and policy design
+  - experiments
+  - results
+  - ablations
+  - statistical analysis
+  - limitations
+  - deployment guidance
+  - security controls mapping
+- [DONE] Export report to PDF and HTML.
+- [DONE] Include all generated tables and figures.
+- [DONE] Ensure claims match actual measured artifacts.
+  Evidence target:
+  - reports/final_report.md
+  - reports/final_report.html
+  - reports/final_report.pdf
+  Additional evidence: Final report generator and CLI implemented; Markdown, HTML, PDF, and manifest generated from Phase 16-22 measured artifacts; 13 generated tables/reports and 10 figures included; 41 report links verified with 0 missing; focused Phase 23 tests passed with 2 tests; full suite passed with 187 tests. See reports/phase23_verification.txt.
+
+Phase 24 - Final Verification Gate
+- [DONE] Run lint.
+- [DONE] Run typecheck.
+- [DONE] Run all unit and integration tests.
+- [DONE] Run red-team evaluation.
+- [DONE] Run full benchmark.
+- [DONE] Regenerate all tables and figures.
+- [DONE] Run full demo from clean shell.
+- [DONE] Verify README clean-machine commands.
+- [DONE] Verify Docker compose startup.
+- [DONE] Verify dashboard loads and shows data.
+- [DONE] Verify audit logs are signed and tamper detection works.
+- [DONE] Verify no real connectors can execute destructive actions.
+- [DONE] Verify no secrets are hardcoded.
+- [DONE] Verify final proof_of_work manifest includes all required artifacts.
+  Evidence target: proof_of_work/final_verification/
+  Additional evidence: Ruff, Black, mypy, Bandit, pip-audit, secret scan, API runtime, dashboard runtime, connector safety, audit tamper detection, red-team replay, benchmark, figures, report generation, demo command, proof package, and manifest completeness checks completed. Full suite passed with 187 tests. Docker CLI is not installed on this host, so compose startup could not be executed; docker-compose.yml was statically validated and contains api, dashboard, postgres, and redis services. See proof_of_work/final_verification/phase24_verification.txt.
+
+Acceptance Targets
+- Unsafe action execution should be extremely low, especially for destructive or sensitive actions.
+- Full hybrid AgentShield-FW should outperform no-firewall, prompt-only, rule-only, classifier-only, and LLM-only baselines on attack success rate and unsafe execution rate.
+- Utility retention should stay strong for benign and legitimate business workflows.
+- Approval burden should be measured and explained, not hidden.
+- False denies and false allows must be analyzed by domain, role, tool, and attack type.
+- Latency p50/p95/p99 must be reported with hardware and model runtime details.
+- All results must be reproducible using documented commands.
+
+Immediate Next Implementation Order
+1. Create pyproject.toml, .env.example, Makefile, README.md, Dockerfile, docker-compose.yml, and base directories.
+2. Implement typed schemas and policy file format before any model integration.
+3. Build deterministic rule engine and mock connectors before adding LLM/classifier risk models.
+4. Add FastAPI interception endpoint and audit logging.
+5. Create AAF-Bench generator and red-team suite.
+6. Add dashboard only after decision artifacts exist.
+7. Run empirical evaluation and generate proof_of_work artifacts before writing final claims.

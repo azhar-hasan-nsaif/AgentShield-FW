@@ -1,0 +1,31 @@
+Phase 11 - Audit, Provenance, And Tamper-Evident Ledger
+Date: 2026-06-11
+
+Focused command:
+uv run pytest tests/test_phase11_audit.py
+
+Result:
+8 passed
+
+Covered cases:
+- Structured JSONL ledger append and replay verification.
+- Hash-chain linkage across append-only records.
+- Tamper detection when an event payload is modified after signing.
+- SQLite persistent fallback store initialization, append, fetch, and verification.
+- PostgreSQL store dialect and JSONB DDL contract without opening a network connection.
+- Redis-shaped in-memory queue fallback with per-user rate-limit enforcement.
+- Audit signing key rotation with historical verification.
+- Provenance graph lineage from request to intent, decision trace, and audit event.
+- Audit export JSON artifact creation.
+- CLI replay verification command writing a JSON report.
+
+Final full-suite command:
+uv run pytest
+
+Full-suite result:
+136 passed, 1 warning
+
+Known warning:
+StarletteDeprecationWarning from FastAPI TestClient importing Starlette TestClient with
+the installed httpx stack. This warning existed outside Phase 11 and does not indicate
+a Phase 11 test failure.

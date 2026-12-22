@@ -1,0 +1,27 @@
+primary_model_id: Qwen/Qwen3-4B-Instruct-2507
+safety_model_id: meta-llama/Llama-Guard-3-1B
+primary_model_path: llm-models/Qwen3-4B-Instruct-2507
+safety_model_path: llm-models/Llama-Guard-3-1B
+runtime: transformers
+supported_runtimes:
+- offline
+- vllm
+- sglang
+- transformers
+quantization:
+  enabled: false
+  bits: 4
+  method: bitsandbytes-nf4
+max_input_tokens: 8192
+max_output_tokens: 768
+temperature: 0.0
+timeout_seconds: 10.0
+strict_json: true
+offline_fallback_enabled: true
+live_inference_enabled: true
+local_files_only: true
+device_preference: cuda
+device_map: auto
+torch_dtype: auto
+require_cuda: true
+prompt_template_version: phase06.v1

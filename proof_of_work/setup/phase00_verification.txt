@@ -1,0 +1,13 @@
+﻿Phase 00 verification
+Timestamp: 2026-06-10T22:59:39.8515279+03:00
+uv: uv 0.8.1 (f0151f3a1 2025-07-22)
+python: Python 3.12.11
+Passed commands:
+- uv sync --group dev
+- uv run ruff check src tests
+- uv run black --check src tests
+- uv run mypy src
+- uv run pytest
+- uv run agentshield-fw proof
+Note: make is not installed in this Windows shell; make setup body was verified directly with uv sync --group dev.
+Post-fix verification passed: uv run agentshield-fw --version returned 0.1.0.

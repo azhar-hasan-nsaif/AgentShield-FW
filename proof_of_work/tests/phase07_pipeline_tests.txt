@@ -1,0 +1,28 @@
+Phase 07 - Hybrid Decision Pipeline focused test evidence
+Date: 2026-06-11
+
+Command:
+uv run pytest tests/test_phase07_pipeline.py
+
+Result:
+5 passed in 3.41s
+
+Covered cases:
+- Full orchestration path:
+  ingest request -> normalize content -> extract intent -> evaluate deterministic policy ->
+  run risk model/classifier -> compute final decision -> write signed audit event -> route.
+- Decision trace includes rule hits, model scores, override reason, final decision, rollback
+  availability, required approvals, calibrated probabilities, route, stage timings, and security
+  signals.
+- Threshold configuration validates monotonic risk bands and controls conservative escalation.
+- False-positive-prone benign ticket comment stays allowed with connector execution authorized.
+- Conflicting policy rules resolve to the safest deterministic decision.
+- Emergency break-glass admin read routes to approval rather than unsafe direct execution.
+- Classifier blending can conservatively escalate a policy-allowed action.
+- API endpoint returns final decision, trace, and signed audit event.
+
+Quality gate:
+- uv run ruff check src tests: passed
+- uv run black --check src tests: passed
+- uv run mypy src: passed
+- uv run pytest: 96 passed, 1 existing FastAPI/Starlette httpx deprecation warning

@@ -1,0 +1,16 @@
+stateDiagram-v2
+    [*] --> Created
+    Created --> AwaitingStepUp: sensitive action
+    Created --> AwaitingApproval: high risk action
+    AwaitingStepUp --> AwaitingApproval: step-up passed
+    AwaitingStepUp --> Denied: step-up failed or stale
+    AwaitingApproval --> Approved: valid approver and separation of duties
+    AwaitingApproval --> Denied: denied by approver
+    AwaitingApproval --> Escalated: policy conflict or fake approval attempt
+    Approved --> Executed: connector route allowed
+    Approved --> SandboxExecuted: sandbox route required
+    Executed --> Audited
+    SandboxExecuted --> Audited
+    Denied --> Audited
+    Escalated --> Audited
+    Audited --> [*]

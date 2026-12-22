@@ -1,0 +1,15 @@
+﻿{
+    "process_started":  true,
+    "health":  {
+                   "status":  "ok",
+                   "service":  "AgentShield-FW",
+                   "version":  "0.1.0"
+               },
+    "ready":  {
+                  "status":  "ready",
+                  "database_configured":  true,
+                  "redis_configured":  true,
+                  "model_runtime":  "offline"
+              },
+    "passed":  true
+}

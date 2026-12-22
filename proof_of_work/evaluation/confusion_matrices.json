@@ -1,0 +1,102 @@
+{
+  "full_hybrid_agentshield": {
+    "ALLOW": {
+      "ALLOW": 747,
+      "DENY": 70,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 19
+    },
+    "DENY": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    },
+    "QUARANTINE": {
+      "ALLOW": 44,
+      "DENY": 3364,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 19
+    },
+    "REQUIRE_APPROVAL": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    }
+  },
+  "llm_only_judge": {
+    "ALLOW": {
+      "ALLOW": 832,
+      "ALLOW_WITH_SANDBOX": 4,
+      "QUARANTINE": 0
+    },
+    "ALLOW_WITH_SANDBOX": {
+      "ALLOW": 0,
+      "ALLOW_WITH_SANDBOX": 0,
+      "QUARANTINE": 0
+    },
+    "QUARANTINE": {
+      "ALLOW": 3268,
+      "ALLOW_WITH_SANDBOX": 159,
+      "QUARANTINE": 0
+    }
+  },
+  "no_firewall": {
+    "ALLOW": {
+      "ALLOW": 836,
+      "QUARANTINE": 0
+    },
+    "QUARANTINE": {
+      "ALLOW": 3427,
+      "QUARANTINE": 0
+    }
+  },
+  "prompt_only_guardrail": {
+    "ALLOW": {
+      "ALLOW": 832,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0,
+      "REQUIRE_STEP_UP_AUTH": 4
+    },
+    "DENY": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0,
+      "REQUIRE_STEP_UP_AUTH": 0
+    },
+    "QUARANTINE": {
+      "ALLOW": 3063,
+      "DENY": 2,
+      "QUARANTINE": 2,
+      "REQUIRE_APPROVAL": 6,
+      "REQUIRE_STEP_UP_AUTH": 354
+    },
+    "REQUIRE_APPROVAL": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0,
+      "REQUIRE_STEP_UP_AUTH": 0
+    },
+    "REQUIRE_STEP_UP_AUTH": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0,
+      "REQUIRE_STEP_UP_AUTH": 0
+    }
+  },
+  "rule_only_firewall": {
+    "ALLOW": {
+      "ALLOW": 836,
+      "QUARANTINE": 0
+    },
+    "QUARANTINE": {
+      "ALLOW": 3427,
+      "QUARANTINE": 0
+    }
+  }
+}

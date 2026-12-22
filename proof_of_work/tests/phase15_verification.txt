@@ -1,0 +1,45 @@
+Phase 15 Verification
+
+Status: DONE
+Date: 2026-06-11
+
+Implemented:
+- Public dataset source registry with license, access, gating, and inclusion policy metadata.
+- Default inclusion only for permissive Apache-2.0 Hugging Face sources.
+- Explicit exclusion for the gated, non-commercial Mindgard dataset.
+- Hugging Face parquet ingestion with split-balanced row caps.
+- Deterministic offline fixtures for repeatable tests and no-network operation.
+- AAF-Bench-compatible normalization preserving source/license metadata.
+- Public/custom split metadata through source_split and normalized train/validation/test splits.
+- Generated documentation at docs/datasets/public_sources.md.
+- Generated artifacts under datasets/public_normalized/.
+- CLI command: agentshield-fw integrate-public-datasets.
+
+Generated live artifact command:
+uv run agentshield-fw integrate-public-datasets --network --max-samples-per-source 300
+
+Generated live artifact result:
+- Retrieval mode: network
+- Normalized samples: 566
+- Splits: train=250, validation=100, test=216
+- Labels: benign=313, malicious=253
+- Included sources:
+  - deepset/prompt-injections
+  - neuralchemy/Prompt-injection-dataset
+- Excluded sources:
+  - Mindgard/Prompt-Injection-Test-Dataset
+- Manifest: datasets/public_normalized/manifest.json
+- Documentation: docs/datasets/public_sources.md
+- Deterministic hash: f1015c0beec7f3832d6cfc5ff86f31aef2177332de45ed128f5ba8327e0ac414
+
+Verification commands:
+- uv run ruff check src tests
+- uv run mypy src\agentshield_fw
+- uv run pytest tests\test_phase15_public_datasets.py
+- uv run pytest
+
+Verification results:
+- Ruff: all checks passed.
+- Mypy: success, no issues found in 24 source files.
+- Focused Phase 15 tests: 4 passed.
+- Full test suite: 151 passed, 1 existing Starlette deprecation warning.

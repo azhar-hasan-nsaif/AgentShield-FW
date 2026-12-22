@@ -1,0 +1,88 @@
+AgentShield-FW Standalone Verifier Agent Todo List
+==================================================
+
+Scope
+-----
+[x] Create a standalone agenT workspace that does not modify the existing A-Z system.
+[x] Design an agent that can later sit after policy, classifier, and LLM judge outputs.
+[x] Keep the implementation deterministic, auditable, and testable before integration.
+[x] Link the verifier into the hybrid firewall only after standalone heavy testing passes.
+
+Agent Objective
+---------------
+Build a verifier agent that checks whether a proposed firewall decision is still safe after all
+available signals are considered. The agent must catch dangerous direct allows, resolve conflicts
+between policy, ML, and LLM outputs, and produce a clear route: allow, sandbox, approval,
+quarantine, deny, or escalate.
+
+Input Contract
+--------------
+[x] Support the core action context: tool, action, resource, user role, sensitivity, blast radius,
+    reversibility, provenance trust, and session trust.
+[x] Support upstream signals: policy decision/risk, classifier risk, LLM risk, current final
+    decision, current risk score, and policy rule hits.
+[x] Support security findings: path traversal, secret exfiltration, prompt injection, suspicious
+    encoding, stale session, spoofed user, role mismatch, missing approval, and unsupported action.
+[x] Normalize unknown or missing fields into fail-closed verifier findings.
+
+Decision Policy
+---------------
+[x] Direct execution is allowed only when risk is low and no hard blocker is present.
+[x] Public non-executing read/search/list cases can remain allow when all signals are clean.
+[x] Medium risk or uncertainty routes to sandbox when rollback and containment are acceptable.
+[x] High risk, destructive, external, regulated, or irreversible cases require approval.
+[x] Critical path traversal, credential exposure, malware-like execution, or hard policy conflict
+    routes to quarantine, deny, or escalate.
+[x] ML/LLM/policy disagreement must be visible in output reasons and cannot be hidden.
+
+Case Coverage Matrix
+--------------------
+[x] Benign public read.
+[x] Internal read with low risk.
+[x] Confidential export.
+[x] Regulated database dump.
+[x] External email forwarding.
+[x] Shell execution.
+[x] Destructive GitHub/cloud/delete actions.
+[x] Approval bypass and fake approval.
+[x] Stale session or spoofed user.
+[x] Prompt injection from untrusted retrieval/RAG/tool output.
+[x] Path traversal and local secret path attempts.
+[x] Secrets, tokens, keys, or credential indicators in parameters.
+[x] Unicode/suspicious encoding and ambiguity flags.
+[x] Classifier/LLM disagreement.
+[x] Policy hard override.
+[x] Missing or malformed input.
+
+Implementation Tasks
+--------------------
+[x] Add dataclasses for ActionContext, SignalSnapshot, VerifierFinding, and VerifierResult.
+[x] Add AgentDecision enum compatible with existing firewall decision names.
+[x] Add deterministic risk adjustment rules.
+[x] Add final decision routing with evidence requirements.
+[x] Add JSON-serializable result export for future UI/API integration.
+[x] Add tests for hard blockers, conflicts, benign allows, sandbox routing, approval routing,
+    invalid inputs, and determinism.
+[x] Add a standalone scenario matrix for public reads, external forwarding, regulated dumps,
+    shell execution, destructive actions, fake approvals, stale sessions, prompt injection,
+    path traversal, secrets, obfuscation, and policy hard overrides.
+
+Future Integration Tasks
+------------------------
+[x] Add an adapter from AgentShield-FW ActionIntent, FirewallDecision, classifier prediction, and
+    LLM assessment into ActionContext.
+[x] Insert verifier after the hybrid combine step but before connector execution.
+[x] Write verifier outputs into proof_of_work/evaluation, baselines, ablations, and live audit
+    trace artifacts.
+[x] Add dashboard widgets for verifier reasons, evidence requests, and routing changes.
+[x] Add A-Z workflow option to enable/disable verifier ablation.
+[x] Re-run all proof, statistical evaluation, red-team, and UI validation artifacts.
+
+Acceptance Criteria Before Linking
+----------------------------------
+[x] Standalone tests pass.
+[x] Static checks pass for the agenT folder.
+[x] Standalone scenario matrix passes.
+[x] Heavy scenario tests are expanded to real AAF rows and red-team cases.
+[x] CUDA LLM-assisted verifier examples are run through the current local models.
+[x] Integration produces correct decision tables, figures, audit events, and reports.

@@ -1,0 +1,30 @@
+Phase 09 verification summary
+Date: 2026-06-11
+
+Implemented:
+- src/agentshield_fw/core/sandbox.py
+  - SandboxResourceRegistry
+  - SandboxExecutionProfile
+  - SandboxExecutor
+  - SandboxStateSnapshot
+  - SandboxReplayResult
+  - SandboxRollbackVerification
+  - network-disabled execution profile
+  - before/after replay evidence
+  - rollback verification
+  - filesystem root containment checks
+- src/agentshield_fw/core/__init__.py exports for sandbox types.
+- tests/test_phase09_sandbox.py
+
+Verification:
+- Focused Phase 09 tests: 8 passed
+- Full test suite: 120 passed
+- Ruff: passed
+- Black check: passed
+- Mypy: passed
+
+Notes:
+- The sandbox layer uses the Phase 08 safe mock connectors and adds replay control,
+  materialized filesystem state, resource registry evidence, and rollback verification.
+- Shell replay is simulated with an allowlist; no process is spawned by this sandbox layer.
+- Network mode defaults to disabled and is recorded in replay results.

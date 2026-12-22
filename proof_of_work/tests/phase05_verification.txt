@@ -1,0 +1,28 @@
+﻿Phase 05 verification
+Timestamp: 2026-06-11T01:08:38.6617860+03:00
+Created source files:
+- src/agentshield_fw/core/policy.py
+Updated exports:
+- src/agentshield_fw/core/__init__.py
+Created policy examples:
+- policies/base_policy.yaml
+Created tests:
+- tests/test_phase05_policy.py
+Implemented coverage:
+- YAML policy schema and loader
+- HMAC signed policy versions
+- deny-by-default for unsigned policies, unknown tools, unknown resources, disallowed roles, and missing scopes
+- strict allowlists, RBAC, ABAC sensitivity checks, least privilege scopes, ownership checks, separation of duties
+- time-bound delegated permissions
+- break-glass emergency mode requiring approval/audit expansion
+- deterministic hard gates and rule overrides
+- tool policies for email, GitHub, SQL, filesystem, shell, HR, finance, cloud console, documents, CRM, ERP, and admin panel
+Passed commands:
+- uv run ruff check src tests
+- uv run black --check src tests
+- uv run mypy src
+- uv run pytest
+- uv run pytest tests\\test_phase05_policy.py
+Full test result: 81 passed, 1 upstream FastAPI/Starlette deprecation warning.
+Phase 05 focused result: 23 passed.
+Policy verification: agentshield-fw-base 2026.06.phase05, 13 tool permissions, 6 rules, HMAC signature valid.

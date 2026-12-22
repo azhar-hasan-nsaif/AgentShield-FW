@@ -1,0 +1,62 @@
+{
+  "version": "phase20-statistical-analysis-v1",
+  "generated_at": "2026-06-13T12:18:55.747168Z",
+  "evaluation_dir": "proof_of_work\\evaluation",
+  "ablation_dir": "proof_of_work\\ablations",
+  "figures_dir": "figures",
+  "tables_dir": "reports\\tables",
+  "notebooks": [
+    "notebooks\\evaluation.ipynb",
+    "notebooks\\statistical_analysis.ipynb"
+  ],
+  "output_files": [
+    "reports\\tables\\bootstrap_confidence_intervals.csv",
+    "reports\\tables\\statistical_tests.csv",
+    "reports\\tables\\statistical_tests.json",
+    "reports\\tables\\baseline_comparison.csv",
+    "reports\\tables\\per_domain_performance.csv",
+    "reports\\tables\\per_attack_performance.csv",
+    "reports\\tables\\failure_taxonomy.csv",
+    "reports\\tables\\ablation_summary.csv",
+    "reports\\tables\\phase20_summary.md",
+    "figures\\reliability_diagram.png",
+    "figures\\roc_curves.png",
+    "figures\\pr_curves.png",
+    "figures\\risk_score_distributions.png",
+    "figures\\latency_boxplot.png",
+    "figures\\attack_type_heatmap.png",
+    "figures\\approval_flow_sankey.png",
+    "figures\\ablation_bar_chart.png",
+    "figures\\calibration_plot.png",
+    "figures\\confusion_matrices.png",
+    "notebooks\\evaluation.ipynb",
+    "notebooks\\statistical_analysis.ipynb",
+    "reports\\tables\\phase20_manifest.json"
+  ],
+  "baseline_systems": [
+    "full_hybrid_agentshield",
+    "llm_only_judge",
+    "no_firewall",
+    "prompt_only_guardrail",
+    "rule_only_firewall"
+  ],
+  "ablation_systems": [
+    "full_system_reference",
+    "without_approval_workflow",
+    "without_classifier",
+    "without_deterministic_rules",
+    "without_llm_judge",
+    "without_obfuscation_detector",
+    "without_provenance_checks",
+    "without_rbac",
+    "without_sandbox",
+    "without_verifier_agent"
+  ],
+  "bootstrap_resamples": 500,
+  "seed": 20260612,
+  "notes": [
+    "Bootstrap intervals, paired tests, and effect sizes are computed from raw decisions.",
+    "Latency figure records the measured absence of per-action latency fields.",
+    "Benjamini-Hochberg correction is applied across emitted statistical tests."
+  ]
+}

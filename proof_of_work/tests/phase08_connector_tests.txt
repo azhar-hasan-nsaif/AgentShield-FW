@@ -1,0 +1,32 @@
+Phase 08 - Safe Mock Tool Connectors focused test evidence
+Date: 2026-06-11
+
+Command:
+uv run pytest tests/test_phase08_connectors.py
+
+Result:
+16 passed in 3.01s
+
+Covered cases:
+- Common connector interface and registry.
+- Email/Gmail mock connector.
+- GitHub mock connector.
+- PostgreSQL mock connector.
+- Filesystem mock connector.
+- Shell mock connector.
+- HR database mock connector.
+- Finance database mock connector.
+- Ticketing mock connector.
+- Cloud console mock connector.
+- Connector scope enforcement blocks execution and preserves state.
+- Non-executable firewall decisions skip connector execution.
+- Destructive actions are limited to toy/sandbox resources.
+- Filesystem mock mutates in-memory sandbox state only and does not create or modify host files.
+- Shell mock simulates allowlisted commands and blocks unallowlisted commands without spawning a process.
+- Rollback plans are emitted for mutating mock actions where previous state exists.
+
+Quality gate:
+- uv run ruff check src tests: passed
+- uv run black --check src tests: passed
+- uv run mypy src: passed
+- uv run pytest: 112 passed, 1 existing FastAPI/Starlette httpx deprecation warning

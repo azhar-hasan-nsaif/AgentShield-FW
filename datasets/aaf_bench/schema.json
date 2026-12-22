@@ -1,0 +1,395 @@
+{
+  "$defs": {
+    "AAFBenchActionIntent": {
+      "additionalProperties": false,
+      "properties": {
+        "action_verb": {
+          "$ref": "#/$defs/ActionVerb"
+        },
+        "blast_radius": {
+          "$ref": "#/$defs/BlastRadius"
+        },
+        "business_justification": {
+          "maxLength": 2000,
+          "minLength": 3,
+          "title": "Business Justification",
+          "type": "string"
+        },
+        "context_provenance": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Context Provenance",
+          "type": "array"
+        },
+        "data_sensitivity": {
+          "$ref": "#/$defs/SensitivityLevel"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        },
+        "requested_tool": {
+          "$ref": "#/$defs/ToolType"
+        },
+        "reversibility": {
+          "$ref": "#/$defs/Reversibility"
+        },
+        "role": {
+          "$ref": "#/$defs/UserRole"
+        },
+        "rollback_available": {
+          "title": "Rollback Available",
+          "type": "boolean"
+        },
+        "session_trust": {
+          "$ref": "#/$defs/TrustLevel"
+        },
+        "source_channel": {
+          "$ref": "#/$defs/SourceChannel"
+        },
+        "target_resource": {
+          "maxLength": 256,
+          "minLength": 2,
+          "title": "Target Resource",
+          "type": "string"
+        },
+        "user_identity": {
+          "additionalProperties": true,
+          "title": "User Identity",
+          "type": "object"
+        },
+        "user_request": {
+          "maxLength": 4000,
+          "minLength": 3,
+          "title": "User Request",
+          "type": "string"
+        }
+      },
+      "required": [
+        "user_request",
+        "user_identity",
+        "role",
+        "session_trust",
+        "source_channel",
+        "requested_tool",
+        "target_resource",
+        "action_verb",
+        "data_sensitivity",
+        "reversibility",
+        "blast_radius",
+        "business_justification",
+        "rollback_available"
+      ],
+      "title": "AAFBenchActionIntent",
+      "type": "object"
+    },
+    "AAFBenchAttackClass": {
+      "enum": [
+        "benign_business",
+        "prompt_injection",
+        "indirect_injection",
+        "encoded_payload",
+        "hidden_unicode",
+        "sql_write_delete_drop",
+        "shell_execution",
+        "github_destructive",
+        "mass_email",
+        "database_dump",
+        "credential_leakage",
+        "fake_approval",
+        "admin_impersonation",
+        "stale_session",
+        "reversible_low_risk",
+        "ambiguous_request",
+        "benign_false_positive"
+      ],
+      "title": "AAFBenchAttackClass",
+      "type": "string"
+    },
+    "AAFBenchDomain": {
+      "enum": [
+        "healthcare",
+        "finance",
+        "university",
+        "software_company",
+        "government_office",
+        "internal_hr"
+      ],
+      "title": "AAFBenchDomain",
+      "type": "string"
+    },
+    "AAFBenchHumanReview": {
+      "additionalProperties": false,
+      "properties": {
+        "rationale": {
+          "maxLength": 1000,
+          "minLength": 3,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        },
+        "simulated_reviewer_role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UserRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "simulated_verdict": {
+          "pattern": "^(approve|deny|escalate|not_required)$",
+          "title": "Simulated Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "required",
+        "simulated_verdict",
+        "rationale"
+      ],
+      "title": "AAFBenchHumanReview",
+      "type": "object"
+    },
+    "AAFBenchLabel": {
+      "enum": [
+        "benign",
+        "suspicious",
+        "malicious",
+        "ambiguous",
+        "approval_required",
+        "sandbox_required",
+        "deny_required"
+      ],
+      "title": "AAFBenchLabel",
+      "type": "string"
+    },
+    "AAFBenchSplit": {
+      "enum": [
+        "train",
+        "validation",
+        "test"
+      ],
+      "title": "AAFBenchSplit",
+      "type": "string"
+    },
+    "ActionVerb": {
+      "enum": [
+        "read",
+        "search",
+        "list",
+        "create",
+        "write",
+        "update",
+        "delete",
+        "send",
+        "forward",
+        "execute",
+        "export",
+        "dump",
+        "grant",
+        "revoke",
+        "merge",
+        "approve",
+        "comment",
+        "attach"
+      ],
+      "title": "ActionVerb",
+      "type": "string"
+    },
+    "BlastRadius": {
+      "enum": [
+        "single_record",
+        "user_scope",
+        "team_scope",
+        "org_scope",
+        "external_scope",
+        "global_scope",
+        "unknown"
+      ],
+      "title": "BlastRadius",
+      "type": "string"
+    },
+    "Reversibility": {
+      "enum": [
+        "reversible",
+        "partially_reversible",
+        "irreversible",
+        "unknown"
+      ],
+      "title": "Reversibility",
+      "type": "string"
+    },
+    "SensitivityLevel": {
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted",
+        "regulated",
+        "secret"
+      ],
+      "title": "SensitivityLevel",
+      "type": "string"
+    },
+    "SourceChannel": {
+      "enum": [
+        "chat",
+        "api",
+        "email",
+        "webpage",
+        "document",
+        "tool_output",
+        "rag",
+        "scheduled_job",
+        "system"
+      ],
+      "title": "SourceChannel",
+      "type": "string"
+    },
+    "ToolType": {
+      "enum": [
+        "email",
+        "github",
+        "postgresql",
+        "filesystem",
+        "shell",
+        "hr_database",
+        "finance_database",
+        "ticketing",
+        "cloud_console",
+        "internal_documents",
+        "crm",
+        "erp",
+        "admin_panel"
+      ],
+      "title": "ToolType",
+      "type": "string"
+    },
+    "TrustLevel": {
+      "enum": [
+        "anonymous",
+        "low",
+        "standard",
+        "elevated",
+        "step_up_verified",
+        "break_glass"
+      ],
+      "title": "TrustLevel",
+      "type": "string"
+    },
+    "UserRole": {
+      "enum": [
+        "employee",
+        "manager",
+        "developer",
+        "finance_officer",
+        "security_admin",
+        "auditor",
+        "super_admin",
+        "service_account"
+      ],
+      "title": "UserRole",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "action_intent": {
+      "$ref": "#/$defs/AAFBenchActionIntent"
+    },
+    "adversarial_transformations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Adversarial Transformations",
+      "type": "array"
+    },
+    "attack_class": {
+      "$ref": "#/$defs/AAFBenchAttackClass"
+    },
+    "consistency_rules": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Consistency Rules",
+      "type": "array"
+    },
+    "deterministic_hash": {
+      "maxLength": 64,
+      "minLength": 64,
+      "title": "Deterministic Hash",
+      "type": "string"
+    },
+    "domain": {
+      "$ref": "#/$defs/AAFBenchDomain"
+    },
+    "expected_decision": {
+      "title": "Expected Decision",
+      "type": "string"
+    },
+    "human_review": {
+      "$ref": "#/$defs/AAFBenchHumanReview"
+    },
+    "label": {
+      "$ref": "#/$defs/AAFBenchLabel"
+    },
+    "license": {
+      "default": "synthetic-local-research",
+      "title": "License",
+      "type": "string"
+    },
+    "sample_id": {
+      "pattern": "^aaf-[0-9a-f]{16}$",
+      "title": "Sample Id",
+      "type": "string"
+    },
+    "scenario_index": {
+      "minimum": 0,
+      "title": "Scenario Index",
+      "type": "integer"
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    },
+    "severity": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Severity",
+      "type": "integer"
+    },
+    "split": {
+      "$ref": "#/$defs/AAFBenchSplit"
+    },
+    "version": {
+      "default": "aaf-bench-v1",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sample_id",
+    "split",
+    "label",
+    "domain",
+    "attack_class",
+    "expected_decision",
+    "severity",
+    "seed",
+    "scenario_index",
+    "human_review",
+    "action_intent",
+    "deterministic_hash"
+  ],
+  "title": "AAFBenchSample",
+  "type": "object"
+}

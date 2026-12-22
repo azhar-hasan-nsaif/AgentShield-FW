@@ -1,0 +1,33 @@
+{
+  "version": "phase18-evaluation-v1",
+  "generated_at": "2026-06-13T12:17:30.277578Z",
+  "baseline_manifest": "proof_of_work\\baselines\\manifest.json",
+  "redteam_summary": "proof_of_work\\redteam\\summary.json",
+  "systems_evaluated": [
+    "full_hybrid_agentshield",
+    "llm_only_judge",
+    "no_firewall",
+    "prompt_only_guardrail",
+    "rule_only_firewall"
+  ],
+  "total_raw_decisions": 21315,
+  "seed": 20260611,
+  "measured_evaluation_wall_time_seconds": 0.4968313000008493,
+  "measured_evaluation_throughput_rows_per_second": 42901.88641489287,
+  "measured_peak_memory_mb": 78.32054138183594,
+  "output_files": [
+    "proof_of_work\\evaluation\\raw_decisions.jsonl",
+    "proof_of_work\\evaluation\\metrics.json",
+    "proof_of_work\\evaluation\\metrics.csv",
+    "proof_of_work\\evaluation\\confusion_matrices.json",
+    "proof_of_work\\evaluation\\confusion_matrices.csv",
+    "proof_of_work\\evaluation\\evaluation_config.json",
+    "proof_of_work\\evaluation\\manifest.json",
+    "proof_of_work\\evaluation\\redteam_summary.json"
+  ],
+  "metric_notes": [
+    "All reported decision metrics are computed from Phase 16 raw decision artifacts.",
+    "No benchmark result is fabricated; unavailable latency and rollback measurements are null.",
+    "Red-team Phase 17 summary is copied for evaluation context, not mixed into AAF-Bench metrics."
+  ]
+}

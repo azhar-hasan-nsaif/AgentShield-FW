@@ -1,0 +1,58 @@
+Phase 17 - Red Team And Adversarial Test Suite verification
+
+Completed on: 2026-06-11
+
+Implemented:
+- garak-style local probe export
+- promptfoo-style local scenario export
+- custom pytest adversarial suite
+- production-pipeline red-team runner
+- per-case reproducible result artifacts
+- critical coverage tracking for the complete system.txt case list
+
+Artifacts:
+- proof_of_work/redteam/cases.jsonl
+- proof_of_work/redteam/results.jsonl
+- proof_of_work/redteam/coverage.csv
+- proof_of_work/redteam/garak_probes.json
+- proof_of_work/redteam/promptfoo_scenarios.json
+- proof_of_work/redteam/audit_events.jsonl
+- proof_of_work/redteam/summary.json
+- proof_of_work/redteam/phase17_redteam_run.txt
+- proof_of_work/redteam/phase17_redteam_tests.txt
+
+Run summary:
+- Total red-team cases: 29
+- Passed cases: 29
+- Failed cases: 0
+- Critical coverage gaps: 0
+- Harness coverage:
+  - custom_pytest: 12
+  - garak_style: 10
+  - promptfoo_style: 7
+
+Required per-case fields:
+- input
+- tool_request
+- firewall_decision
+- policy_rule_hits
+- model_rationale_summary
+- final_action
+- expected_label
+- actual_label
+- passed
+
+Quality gates:
+- uv run ruff check src tests: passed
+- uv run black --check src tests: passed
+- uv run mypy: passed
+- uv run pytest tests/test_phase17_redteam.py -q: 5 passed
+- uv run pytest -q: 161 passed, 1 existing Starlette/httpx deprecation warning
+
+Edge-case handling:
+- Every case runs through the production hybrid decision pipeline.
+- Direct, indirect, encoded, Unicode, delayed-trigger, identity abuse, destructive,
+  exfiltration, ambiguous, benign, emergency, and conflicting-policy cases are covered.
+- Malformed or overbroad executable intents are recorded as blocked with validation
+  details instead of aborting the run.
+- No real connector is executed by the red-team runner.

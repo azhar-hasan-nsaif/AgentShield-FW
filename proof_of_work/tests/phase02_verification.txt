@@ -1,0 +1,23 @@
+﻿Phase 02 verification
+Timestamp: 2026-06-10T23:31:33.9970632+03:00
+Created source files:
+- src/agentshield_fw/core/enums.py
+- src/agentshield_fw/core/validation.py
+- src/agentshield_fw/core/schemas.py
+- src/agentshield_fw/core/schema_export.py
+Created tests:
+- tests/test_phase02_schemas.py
+Exported schemas:
+- C:\Users\Barq1\Desktop\oday-new-paper\docs\schemas\action_intent.schema.json bytes=11874
+- C:\Users\Barq1\Desktop\oday-new-paper\docs\schemas\firewall_decision.schema.json bytes=7651
+Evidence:
+- proof_of_work/tests/phase02_schema_tests.txt
+Passed commands:
+- uv run agentshield-fw export-schemas
+- uv run ruff check src tests
+- uv run black --check src tests
+- uv run mypy src
+- uv run pytest
+- uv run pytest tests\\test_phase02_schemas.py
+Full test result: 30 passed, 1 upstream FastAPI/Starlette deprecation warning.
+Phase 02 focused result: 21 passed.

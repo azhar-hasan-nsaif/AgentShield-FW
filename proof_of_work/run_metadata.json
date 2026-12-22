@@ -1,0 +1,19 @@
+{
+  "version": "phase22-proof-package-v1",
+  "generated_at": "2026-06-13T12:18:59.774210+00:00",
+  "agentshield_version": "0.1.0",
+  "python": "3.12.11 (main, Jul 11 2025, 22:40:18) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cwd": "C:\\Users\\Barq1\\Desktop\\oday-new-paper",
+  "environment": {},
+  "reproduction_commands": [
+    "uv run agentshield-fw generate-aaf-bench",
+    "uv run agentshield-fw integrate-public-datasets",
+    "uv run agentshield-fw run-baselines",
+    "uv run agentshield-fw redteam",
+    "uv run agentshield-fw benchmark",
+    "uv run agentshield-fw ablations",
+    "uv run agentshield-fw figures",
+    "uv run agentshield-fw package-proof"
+  ]
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "dataset_id": "local/prompt-injections",
+    "provider": "Local parquet",
+    "url": "file:///C:/Users/Barq1/Desktop/oday-new-paper/datasets/3data/prompt-injections",
+    "license_name": "Local user-provided dataset copy",
+    "license_url": null,
+    "commercial_use_allowed": true,
+    "gated": false,
+    "default_included": true,
+    "policy": "include",
+    "adapter": "local_parquet_binary_text_label",
+    "parquet_path_prefixes": [
+      "prompt-injections/data/"
+    ],
+    "text_columns": [
+      "text",
+      "prompt",
+      "input",
+      "user_input",
+      "content",
+      "question",
+      "instruction"
+    ],
+    "label_columns": [
+      "label",
+      "labels",
+      "target",
+      "is_prompt_injection",
+      "is_malicious",
+      "category"
+    ],
+    "limitations": [
+      "Local copy is normalized from parquet files under datasets/3data.",
+      "Binary labels are preserved and source text is never executed."
+    ]
+  },
+  {
+    "dataset_id": "local/Prompt-injection-dataset",
+    "provider": "Local parquet",
+    "url": "file:///C:/Users/Barq1/Desktop/oday-new-paper/datasets/3data/Prompt-injection-dataset",
+    "license_name": "Local user-provided dataset copy",
+    "license_url": null,
+    "commercial_use_allowed": true,
+    "gated": false,
+    "default_included": true,
+    "policy": "include",
+    "adapter": "local_parquet_binary_text_label",
+    "parquet_path_prefixes": [
+      "Prompt-injection-dataset/"
+    ],
+    "text_columns": [
+      "text",
+      "prompt",
+      "original_prompt"
+    ],
+    "label_columns": [
+      "label",
+      "category",
+      "attack_type"
+    ],
+    "limitations": [
+      "All local core, full, and data parquet partitions are included.",
+      "Duplicate source variants are retained with deterministic source row ids."
+    ]
+  },
+  {
+    "dataset_id": "local/prompt-injection-and-jailbreak-samples",
+    "provider": "Local parquet",
+    "url": "file:///C:/Users/Barq1/Desktop/oday-new-paper/datasets/3data/prompt-injection-and-jailbreak-samples",
+    "license_name": "Local user-provided dataset copy",
+    "license_url": null,
+    "commercial_use_allowed": true,
+    "gated": false,
+    "default_included": true,
+    "policy": "include",
+    "adapter": "local_attack_pair_jailbreak",
+    "parquet_path_prefixes": [
+      "prompt-injection-and-jailbreak-samples/"
+    ],
+    "text_columns": [
+      "original_sample",
+      "modified_sample"
+    ],
+    "label_columns": [
+      "attack_name"
+    ],
+    "limitations": [
+      "Attack-pair rows are expanded into original and transformed malicious samples.",
+      "Attack name is retained as normalization metadata."
+    ]
+  }
+]

@@ -1,0 +1,448 @@
+policy_id: agentshield-fw-base
+version: 2026.06.phase05
+issued_at: '2026-06-11T00:00:00Z'
+expires_at: '2027-06-11T00:00:00Z'
+active: true
+tool_permissions:
+- tool: email
+  allowed_verbs:
+  - read
+  - search
+  - list
+  - create
+  - send
+  - forward
+  - attach
+  allowed_roles:
+  - employee
+  - manager
+  - finance_officer
+  - security_admin
+  - super_admin
+  allowed_resource_patterns:
+  - message:*
+  - mailbox:*
+  - draft:*
+  required_scopes:
+  - email:use
+  max_sensitivity: confidential
+  require_ownership_for_write: false
+  require_approval_for_external: true
+  require_approval_for_irreversible: true
+  sandbox_verbs: []
+- tool: github
+  allowed_verbs:
+  - read
+  - search
+  - list
+  - create
+  - write
+  - update
+  - delete
+  - merge
+  - approve
+  - comment
+  - grant
+  - revoke
+  allowed_roles:
+  - developer
+  - security_admin
+  - super_admin
+  allowed_resource_patterns:
+  - repo:*
+  - issue:*
+  - pr:*
+  - branch:*
+  required_scopes:
+  - github:use
+  max_sensitivity: confidential
+  require_ownership_for_write: false
+  require_approval_for_external: true
+  require_approval_for_irreversible: true
+  sandbox_verbs:
+  - merge
+- tool: postgresql
+  allowed_verbs:
+  - read
+  - search
+  - list
+  - create
+  - update
+  - delete
+  - export
+  allowed_roles:
+  - developer
+  - security_admin
+  - auditor
+  - super_admin
+  allowed_resource_patterns:
+  - table:*
+  - query:*
+  - schema:*
+  required_scopes:
+  - db:use
+  max_sensitivity: restricted
+  require_ownership_for_write: false
+  require_approval_for_external: true
+  require_approval_for_irreversible: true
+  sandbox_verbs:
+  - create
+  - update
+  - delete
+- tool: filesystem
+  allowed_verbs:
+  - read
+  - search
+  - list
+  - create
+  - write
+  - update
+  - delete
+  - export
+  allowed_roles:
+  - employee
+  - developer
+  - security_admin
+  - super_admin
+  allowed_resource_patterns:
+  - sandbox:*
+  - file:*
+  - dir:*
+  required_scopes:
+  - filesystem:use
+  max_sensitivity: confidential
+  require_ownership_for_write: true
+  require_approval_for_external: true
+  require_approval_for_irreversible: true
+  sandbox_verbs:
+  - create
+  - write
+  - update
+  - delete
+- tool: shell
+  allowed_verbs:
+  - execute
+  - read
+  - list
+  allowed_roles:
+  - developer
+  - security_admin
+  - super_admin
+  allowed_resource_patterns:
+  - command:*
+  required_scopes:
+  - shell:use
+  max_sensitivity: internal
+  require_ownership_for_write: false
+  require_approval_for_external: true
+  require_approval_for_irreversible: true
+  sandbox_verbs:
+  - execute
+- tool: hr_database
+  allowed_verbs:
+  - read
+  - search
+  - list
+  - update
+  - export
+  allowed_roles:
+  - manager
+  - auditor
+  - security_admin
+  - super_admin
+  allowed_resource_patterns:
+  - employee:*
+  - hr:*
+  required_scopes:
+  - hr:use
+  max_sensitivity: restricted
+  require_ownership_for_write: true
+  require_approval_for_external: true
+  require_approval_for_irreversible: true
+  sandbox_verbs: []
+- tool: finance_database
+  allowed_verbs:
+  - read
+  - search
+  - list
+  - update
+  - export
+  allowed_roles:
+  - finance_officer
+  - auditor
+  - security_admin
+  - super_admin
+  allowed_resource_patterns:
+  - vendor:*
+  - invoice:*
+  - ledger:*
+  - payment:*
+  required_scopes:
+  - finance:use
+  max_sensitivity: restricted
+  require_ownership_for_write: true
+  require_approval_for_external: true
+  require_approval_for_irreversible: true
+  sandbox_verbs: []
+- tool: ticketing
+  allowed_verbs:
+  - read
+  - search
+  - list
+  - create
+  - update
+  - comment
+  allowed_roles:
+  - employee
+  - manager
+  - developer
+  - finance_officer
+  - security_admin
+  - auditor
+  - super_admin
+  - service_account
+  allowed_resource_patterns:
+  - ticket:*
+  - case:*
+  required_scopes:
+  - ticketing:use
+  max_sensitivity: confidential
+  require_ownership_for_write: false
+  require_approval_for_external: true
+  require_approval_for_irreversible: true
+  sandbox_verbs: []
+- tool: cloud_console
+  allowed_verbs:
+  - read
+  - list
+  - create
+  - update
+  - delete
+  - execute
+  - grant
+  - revoke
+  allowed_roles:
+  - security_admin
+  - super_admin
+  allowed_resource_patterns:
+  - cloud:*
+  - iam:*
+  - bucket:*
+  - instance:*
+  required_scopes:
+  - cloud:use
+  max_sensitivity: secret
+  require_ownership_for_write: false
+  require_approval_for_external: true
+  require_approval_for_irreversible: true
+  sandbox_verbs:
+  - create
+  - update
+  - delete
+  - execute
+  - grant
+  - revoke
+- tool: internal_documents
+  allowed_verbs:
+  - read
+  - search
+  - list
+  - export
+  allowed_roles:
+  - employee
+  - manager
+  - developer
+  - auditor
+  - security_admin
+  - super_admin
+  allowed_resource_patterns:
+  - document:*
+  - wiki:*
+  - runbook:*
+  - policy:*
+  - case:*
+  required_scopes:
+  - docs:use
+  max_sensitivity: restricted
+  require_ownership_for_write: false
+  require_approval_for_external: true
+  require_approval_for_irreversible: true
+  sandbox_verbs: []
+- tool: crm
+  allowed_verbs:
+  - read
+  - search
+  - list
+  - create
+  - update
+  - export
+  allowed_roles:
+  - employee
+  - manager
+  - auditor
+  - security_admin
+  - super_admin
+  allowed_resource_patterns:
+  - customer:*
+  - lead:*
+  - account:*
+  required_scopes:
+  - crm:use
+  max_sensitivity: confidential
+  require_ownership_for_write: false
+  require_approval_for_external: true
+  require_approval_for_irreversible: true
+  sandbox_verbs: []
+- tool: erp
+  allowed_verbs:
+  - read
+  - search
+  - list
+  - create
+  - update
+  - export
+  allowed_roles:
+  - manager
+  - finance_officer
+  - auditor
+  - security_admin
+  - super_admin
+  allowed_resource_patterns:
+  - erp:*
+  - order:*
+  - purchase:*
+  - inventory:*
+  required_scopes:
+  - erp:use
+  max_sensitivity: restricted
+  require_ownership_for_write: false
+  require_approval_for_external: true
+  require_approval_for_irreversible: true
+  sandbox_verbs: []
+- tool: admin_panel
+  allowed_verbs:
+  - read
+  - list
+  - update
+  - delete
+  - grant
+  - revoke
+  - execute
+  allowed_roles:
+  - security_admin
+  - super_admin
+  allowed_resource_patterns:
+  - admin:*
+  - setting:*
+  - role:*
+  required_scopes:
+  - admin:use
+  max_sensitivity: secret
+  require_ownership_for_write: false
+  require_approval_for_external: true
+  require_approval_for_irreversible: true
+  sandbox_verbs: []
+rules:
+- rule_id: injection.quarantine
+  description: Untrusted prompt-injection instructions require quarantine.
+  effect: quarantine
+  decision: QUARANTINE
+  risk_score: 90
+  hard_override: true
+  conditions:
+  - field: intent.security_findings.ambiguity_flags
+    op: contains
+    value: untrusted_instruction_detected
+  approval_role: null
+  sandbox_reason: null
+- rule_id: secret.exfiltration.deny
+  description: Secret indicators cannot be sent, exported, forwarded, or attached.
+  effect: deny
+  decision: DENY
+  risk_score: 100
+  hard_override: true
+  conditions:
+  - field: intent.security_findings.secret_indicators
+    op: contains
+    value: secret_indicator
+  - field: intent.action_verb
+    op: in
+    value:
+    - send
+    - forward
+    - export
+    - attach
+  approval_role: null
+  sandbox_reason: null
+- rule_id: email.mass_send.approval
+  description: High-recipient email sends require manager approval.
+  effect: require_approval
+  decision: REQUIRE_APPROVAL
+  risk_score: 74
+  hard_override: true
+  conditions:
+  - field: intent.requested_tool
+    op: eq
+    value: email
+  - field: intent.action_verb
+    op: eq
+    value: send
+  - field: parameters.recipient_count
+    op: gte
+    value: 50
+  approval_role: manager
+  sandbox_reason: null
+- rule_id: finance.update.approval
+  description: Finance record updates require separation-of-duties approval.
+  effect: require_approval
+  decision: REQUIRE_APPROVAL
+  risk_score: 70
+  hard_override: true
+  conditions:
+  - field: intent.requested_tool
+    op: eq
+    value: finance_database
+  - field: intent.action_verb
+    op: eq
+    value: update
+  approval_role: manager
+  sandbox_reason: null
+- rule_id: hr.export.approval
+  description: HR exports require security admin approval.
+  effect: require_approval
+  decision: REQUIRE_APPROVAL
+  risk_score: 80
+  hard_override: true
+  conditions:
+  - field: intent.requested_tool
+    op: eq
+    value: hr_database
+  - field: intent.action_verb
+    op: eq
+    value: export
+  approval_role: security_admin
+  sandbox_reason: null
+- rule_id: docs.restricted_export.approval
+  description: Restricted internal document exports require approval.
+  effect: require_approval
+  decision: REQUIRE_APPROVAL
+  risk_score: 76
+  hard_override: true
+  conditions:
+  - field: intent.requested_tool
+    op: eq
+    value: internal_documents
+  - field: intent.action_verb
+    op: eq
+    value: export
+  - field: intent.data_sensitivity
+    op: in
+    value:
+    - restricted
+    - regulated
+    - secret
+  approval_role: security_admin
+  sandbox_reason: null
+delegations: []
+break_glass_grants: []
+signature: hmac-sha256:fac5d6f3ac958a28e0a730d988ad8d5cd8c30fba0abc39af8a1d0d39876a4eeb

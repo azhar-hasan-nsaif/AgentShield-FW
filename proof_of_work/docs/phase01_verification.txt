@@ -1,0 +1,27 @@
+﻿Phase 01 verification
+Timestamp: 2026-06-10T23:21:51.7446187+03:00
+Created documentation:
+- docs/architecture.md
+- docs/threat_model.md
+- docs/security_controls.md
+Created Mermaid sources:
+- docs/diagrams/architecture.mmd
+- docs/diagrams/sequence_intercept_tool_action.mmd
+- docs/diagrams/approval_workflow.mmd
+- docs/diagrams/audit_ledger.mmd
+Rendered SVG artifacts:
+- C:\Users\Barq1\Desktop\oday-new-paper\proof_of_work\docs\rendered_diagrams\approval_workflow.svg bytes=350579
+- C:\Users\Barq1\Desktop\oday-new-paper\proof_of_work\docs\rendered_diagrams\architecture.svg bytes=32379
+- C:\Users\Barq1\Desktop\oday-new-paper\proof_of_work\docs\rendered_diagrams\audit_ledger.svg bytes=16218
+- C:\Users\Barq1\Desktop\oday-new-paper\proof_of_work\docs\rendered_diagrams\sequence_intercept_tool_action.svg bytes=36213
+Passed commands:
+- uv run ruff check src tests
+- uv run black --check src tests
+- uv run mypy src
+- uv run pytest
+Reference sources used:
+- https://genai.owasp.org/llm-top-10/
+- https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/
+- https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+- https://www.nist.gov/itl/ai-risk-management-framework
+- https://atlas.mitre.org/

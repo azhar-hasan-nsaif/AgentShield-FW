@@ -1,0 +1,21 @@
+{
+  "version": "phase21-security-v1",
+  "generated_at": "2026-06-12T01:35:57.085280Z",
+  "controls": {
+    "tls_ready_api_config": true,
+    "secure_secret_handling_no_hardcoded_runtime_keys": true,
+    "csrf_protection_for_cookie_browser_requests": true,
+    "secure_browser_headers": true,
+    "file_upload_scanning_and_mime_validation": true,
+    "content_disarm_for_attachments": true,
+    "parameterized_database_query_enforcement": true,
+    "encrypted_at_rest_sensitive_field_simulation": true,
+    "least_privilege_tool_token_model": true,
+    "tool_specific_scopes": true,
+    "unknown_unregistered_tool_denial": true,
+    "bandit_zero_findings": true,
+    "pip_audit_zero_vulnerabilities": true,
+    "dependency_review_equivalent_inventory": true
+  },
+  "notes": []
+}

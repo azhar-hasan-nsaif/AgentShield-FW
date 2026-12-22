@@ -1,0 +1,25 @@
+﻿Phase 04 verification
+Timestamp: 2026-06-10T23:45:27.5368587+03:00
+Created source files:
+- src/agentshield_fw/core/intent.py
+Updated exports:
+- src/agentshield_fw/core/__init__.py
+Created tests:
+- tests/test_phase04_intent.py
+Implemented coverage:
+- ActionIntent extraction from normalized envelopes
+- deterministic structured tool-call extraction
+- conservative natural-language fallback extraction
+- original and normalized request preservation
+- field confidence scoring
+- ambiguity flags for unclear tool, verb, target, and security findings
+- enterprise domain coverage: healthcare, finance, university, software company, government office, internal HR
+- propagation of ingestion security findings into ActionIntent
+Passed commands:
+- uv run ruff check src tests
+- uv run black --check src tests
+- uv run mypy src
+- uv run pytest
+- uv run pytest tests\\test_phase04_intent.py
+Full test result: 58 passed, 1 upstream FastAPI/Starlette deprecation warning.
+Phase 04 focused result: 15 passed.

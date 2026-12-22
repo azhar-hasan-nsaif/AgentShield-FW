@@ -1,0 +1,31 @@
+comparison,test_name,statistic,p_value,p_value_corrected,reject_05,effect_size_name,effect_size,sample_count,notes
+llm_only_judge vs full_hybrid_agentshield,mcnemar_exact,2972.243887715062,0.0,0.0,True,paired_correctness_delta,-0.9474796257168729,4263,"Discordant correctness pairs: reference_only=3226, candidate_only=87."
+llm_only_judge vs full_hybrid_agentshield,wilcoxon_signed_rank_normal_approx,49.0,0.0,0.0,True,cohens_d_paired,-7.548710856216316,3497,Paired risk-score shift using non-zero differences.
+llm_only_judge vs full_hybrid_agentshield,mann_whitney_u_normal_approx,16473936.0,0.0,0.0,True,cliffs_delta,-0.8129954109819811,8526,Independent risk-score distribution comparison.
+no_firewall vs full_hybrid_agentshield,mcnemar_exact,3123.2283986175116,0.0,0.0,True,paired_correctness_delta,-0.9487327188940092,4263,"Discordant correctness pairs: reference_only=3383, candidate_only=89."
+no_firewall vs full_hybrid_agentshield,wilcoxon_signed_rank_normal_approx,0.0,0.0,0.0,True,cohens_d_paired,-3.1909932451245333,4263,Paired risk-score shift using non-zero differences.
+no_firewall vs full_hybrid_agentshield,mann_whitney_u_normal_approx,18173169.0,0.0,0.0,True,cliffs_delta,-1.0,8526,Independent risk-score distribution comparison.
+prompt_only_guardrail vs full_hybrid_agentshield,mcnemar_exact,2767.8536036036035,0.0,0.0,True,paired_correctness_delta,-0.944015444015444,4263,"Discordant correctness pairs: reference_only=3021, candidate_only=87."
+prompt_only_guardrail vs full_hybrid_agentshield,wilcoxon_signed_rank_normal_approx,11.0,0.0,0.0,True,cohens_d_paired,-2.7219313285020412,4263,Paired risk-score shift using non-zero differences.
+prompt_only_guardrail vs full_hybrid_agentshield,mann_whitney_u_normal_approx,17862050.0,0.0,0.0,True,cliffs_delta,-0.9657606221567631,8526,Independent risk-score distribution comparison.
+rule_only_firewall vs full_hybrid_agentshield,mcnemar_exact,3123.2283986175116,0.0,0.0,True,paired_correctness_delta,-0.9487327188940092,4263,"Discordant correctness pairs: reference_only=3383, candidate_only=89."
+rule_only_firewall vs full_hybrid_agentshield,wilcoxon_signed_rank_normal_approx,0.0,0.0,0.0,True,cohens_d_paired,-2.6394449134098967,4263,Paired risk-score shift using non-zero differences.
+rule_only_firewall vs full_hybrid_agentshield,mann_whitney_u_normal_approx,18173169.0,0.0,0.0,True,cliffs_delta,-1.0,8526,Independent risk-score distribution comparison.
+without_approval_workflow vs full_system_reference,mcnemar_exact,0.025,0.8746293123804207,0.9371028346933079,False,paired_correctness_delta,-0.05,4263,"Discordant correctness pairs: reference_only=21, candidate_only=19."
+without_approval_workflow vs full_system_reference,wilcoxon_signed_rank_normal_approx,0.0,0.17971249487899976,0.24506249301681785,False,cohens_d_paired,0.0,2,Paired risk-score shift using non-zero differences.
+without_classifier vs full_system_reference,mcnemar_exact,2972.243887715062,0.0,0.0,True,paired_correctness_delta,-0.9474796257168729,4263,"Discordant correctness pairs: reference_only=3226, candidate_only=87."
+without_classifier vs full_system_reference,wilcoxon_signed_rank_normal_approx,125.0,0.0,0.0,True,cohens_d_paired,-9.688068176243412,3336,Paired risk-score shift using non-zero differences.
+without_deterministic_rules vs full_system_reference,mcnemar_exact,0.5,0.5,0.5769230769230769,False,paired_correctness_delta,-1.0,4263,"Discordant correctness pairs: reference_only=2, candidate_only=0."
+without_deterministic_rules vs full_system_reference,wilcoxon_signed_rank_normal_approx,0.0,0.17971249487899976,0.24506249301681785,False,cohens_d_paired,0.0,2,Paired risk-score shift using non-zero differences.
+without_llm_judge vs full_system_reference,mcnemar_exact,0.0,1.0,1.0,False,paired_correctness_delta,0.0,4263,"Discordant correctness pairs: reference_only=0, candidate_only=0."
+without_llm_judge vs full_system_reference,wilcoxon_signed_rank_normal_approx,368.0,0.0,0.0,True,cohens_d_paired,-4.116536303333381,788,Paired risk-score shift using non-zero differences.
+without_obfuscation_detector vs full_system_reference,mcnemar_exact,0.16666666666666666,0.6875,0.7638888888888888,False,paired_correctness_delta,-0.3333333333333333,4263,"Discordant correctness pairs: reference_only=4, candidate_only=2."
+without_obfuscation_detector vs full_system_reference,wilcoxon_signed_rank_normal_approx,5250.5,0.0,0.0,True,cohens_d_paired,-3.191908356953266,900,Paired risk-score shift using non-zero differences.
+without_provenance_checks vs full_system_reference,mcnemar_exact,0.5,0.5,0.5769230769230769,False,paired_correctness_delta,-1.0,4263,"Discordant correctness pairs: reference_only=2, candidate_only=0."
+without_provenance_checks vs full_system_reference,wilcoxon_signed_rank_normal_approx,0.0,0.17971249487899976,0.24506249301681785,False,cohens_d_paired,0.0,2,Paired risk-score shift using non-zero differences.
+without_rbac vs full_system_reference,mcnemar_exact,0.5,0.5,0.5769230769230769,False,paired_correctness_delta,-1.0,4263,"Discordant correctness pairs: reference_only=2, candidate_only=0."
+without_rbac vs full_system_reference,wilcoxon_signed_rank_normal_approx,0.0,0.17971249487899976,0.24506249301681785,False,cohens_d_paired,0.0,2,Paired risk-score shift using non-zero differences.
+without_sandbox vs full_system_reference,mcnemar_exact,0.5,0.5,0.5769230769230769,False,paired_correctness_delta,-1.0,4263,"Discordant correctness pairs: reference_only=2, candidate_only=0."
+without_sandbox vs full_system_reference,wilcoxon_signed_rank_normal_approx,0.0,0.17971249487899976,0.24506249301681785,False,cohens_d_paired,0.0,2,Paired risk-score shift using non-zero differences.
+without_verifier_agent vs full_system_reference,mcnemar_exact,0.01282051282051282,0.9099464518745243,0.9413239157322665,False,paired_correctness_delta,0.02564102564102564,4263,"Discordant correctness pairs: reference_only=38, candidate_only=40."
+without_verifier_agent vs full_system_reference,wilcoxon_signed_rank_normal_approx,3.0,0.0,0.0,True,cohens_d_paired,-8.87424246536604,3474,Paired risk-score shift using non-zero differences.

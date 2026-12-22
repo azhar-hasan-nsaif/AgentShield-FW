@@ -1,0 +1,34 @@
+{
+  "audit_logs": [
+    {
+      "path": "C:\\Users\\Barq1\\Desktop\\oday-new-paper\\proof_of_work\\audit\\events.jsonl",
+      "line_count": 46,
+      "signature_count": 46,
+      "sha256": "ef7bd48db3e824acc445a9dd8e6cec5f4495d496fd8b49b408897386f19b73c1"
+    },
+    {
+      "path": "C:\\Users\\Barq1\\Desktop\\oday-new-paper\\proof_of_work\\final_verification\\audit_events_phase24_verified.jsonl",
+      "line_count": 2,
+      "signature_count": 2,
+      "sha256": "e638f968e294b7021eea77901bf6522dd2da9edf9534d3950a897c6fea9043f8"
+    },
+    {
+      "path": "C:\\Users\\Barq1\\Desktop\\oday-new-paper\\proof_of_work\\final_verification\\audit_phase24_ledger.jsonl",
+      "line_count": 1,
+      "signature_count": 1,
+      "sha256": "864f358bdf8c0dabbc2c19226b9093256c4adaaa2b33485a1586a7347bab9ea1"
+    },
+    {
+      "path": "C:\\Users\\Barq1\\Desktop\\oday-new-paper\\proof_of_work\\redteam\\audit_events.jsonl",
+      "line_count": 270,
+      "signature_count": 270,
+      "sha256": "265dfdb1334cb7f379bc7254fbce65373cfa1389bf0dd2a5d308d85c9b4d4559"
+    },
+    {
+      "path": "C:\\Users\\Barq1\\Desktop\\oday-new-paper\\proof_of_work\\redteam_debug\\audit_events.jsonl",
+      "line_count": 27,
+      "signature_count": 27,
+      "sha256": "7c2b5ecff1aad473542c43188b36fc6ba52fa34dbd36222008e780726a11d7de"
+    }
+  ]
+}

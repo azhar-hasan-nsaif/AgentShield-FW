@@ -1,0 +1,10 @@
+﻿Phase 22 Proof Of Work Package verification
+Version: phase22-proof-package-v1
+Package command: uv run agentshield-fw package-proof
+Top-level manifest: proof_of_work/manifest.json
+Generated artifacts: 136
+Report artifact links checked: 40
+Report artifact link verification: passed
+Focused Phase 22 tests: 3 passed
+Full suite: 185 passed
+Known warning: StarletteDeprecationWarning from fastapi.testclient/httpx test dependency.

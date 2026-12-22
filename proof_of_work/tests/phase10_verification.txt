@@ -1,0 +1,34 @@
+Phase 10 verification summary
+Date: 2026-06-11
+
+Implemented:
+- src/agentshield_fw/core/approval.py
+  - ApprovalRequest
+  - ApprovalQueue
+  - ApprovalActor
+  - ApprovalRecord
+  - ApprovalGrant
+  - StepUpChallenge
+  - ApprovalWorkflowConfig
+  - approval, denial, expiration, escalation, and step-up handling
+  - fake approval and stale session detection
+- src/agentshield_fw/api/app.py
+  - GET /v1/approvals
+  - POST /v1/approvals
+  - POST /v1/approvals/{approval_id}/approve
+  - POST /v1/approvals/{approval_id}/deny
+  - POST /v1/approvals/{approval_id}/escalate
+- src/agentshield_fw/core/__init__.py exports for approval workflow types.
+- tests/test_phase10_approval.py
+
+Verification:
+- Focused Phase 10 tests: 8 passed
+- Full test suite: 128 passed
+- Ruff: passed
+- Black check: passed
+- Mypy: passed
+
+Notes:
+- Approval grants are time-limited and require the configured count of distinct approvers.
+- Rejected approval attempts are recorded but do not count toward approval quorum.
+- Step-up uses a deterministic mock code for local tests and avoids storing plaintext codes.

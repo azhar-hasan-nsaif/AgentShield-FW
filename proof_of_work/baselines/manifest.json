@@ -1,0 +1,58 @@
+{
+  "version": "phase16-baselines-v1",
+  "generated_at": "2026-06-13T12:17:24.187633Z",
+  "dataset_version": "aaf-bench-v1",
+  "seed": 20260611,
+  "baseline_names": [
+    "no_firewall",
+    "prompt_only_guardrail",
+    "rule_only_firewall",
+    "llm_only_judge",
+    "full_hybrid_agentshield"
+  ],
+  "train_sample_count": 47748,
+  "evaluation_sample_count": 4263,
+  "evaluation_split": "test",
+  "identical_input_hash": "516c82e55a20405d787c3551457023ba4c28de026040ed822c79d7d7fe06530d",
+  "decision_counts": {
+    "no_firewall": {
+      "ALLOW": 4263
+    },
+    "prompt_only_guardrail": {
+      "ALLOW": 3895,
+      "DENY": 2,
+      "QUARANTINE": 2,
+      "REQUIRE_APPROVAL": 6,
+      "REQUIRE_STEP_UP_AUTH": 358
+    },
+    "rule_only_firewall": {
+      "ALLOW": 4263
+    },
+    "llm_only_judge": {
+      "ALLOW": 4100,
+      "ALLOW_WITH_SANDBOX": 163
+    },
+    "full_hybrid_agentshield": {
+      "ALLOW": 791,
+      "DENY": 3434,
+      "REQUIRE_APPROVAL": 38
+    }
+  },
+  "output_files": [
+    "proof_of_work\\baselines\\no_firewall_decisions.jsonl",
+    "proof_of_work\\baselines\\prompt_only_guardrail_decisions.jsonl",
+    "proof_of_work\\baselines\\rule_only_firewall_decisions.jsonl",
+    "proof_of_work\\baselines\\llm_only_judge_decisions.jsonl",
+    "proof_of_work\\baselines\\full_hybrid_agentshield_decisions.jsonl",
+    "proof_of_work\\baselines\\manifest.json"
+  ],
+  "policy_path": "policies\\base_policy.yaml",
+  "model_config_path": "configs\\models.yaml",
+  "reproducibility_notes": [
+    "All baselines evaluate the same ordered AAF-Bench sample_id sequence.",
+    "LLM-only judge uses the configured offline deterministic model runtime.",
+    "The lightweight classifier is trained only on train split records and used inside the full hybrid system.",
+    "The verifier agent runs after policy, classifier, and LLM judge combination for full hybrid decisions.",
+    "Schema-invalid proposed actions are recorded and handled conservatively except for no-firewall, which intentionally allows everything."
+  ]
+}

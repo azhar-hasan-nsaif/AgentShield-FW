@@ -1,0 +1,12 @@
+﻿{
+    "process_started":  true,
+    "http_status":  200,
+    "page_loaded":  true,
+    "data":  {
+                 "audit_events":  22,
+                 "artifact_rows":  64467,
+                 "policy_rules":  6,
+                 "passed":  true
+             },
+    "passed":  true
+}

@@ -1,0 +1,35 @@
+Phase 12 - FastAPI Service
+Date: 2026-06-11
+
+Focused command:
+uv run pytest tests/test_phase12_api.py
+
+Focused result:
+4 passed, 1 existing FastAPI/Starlette httpx deprecation warning
+
+Covered cases:
+- Health, readiness, and OpenAPI schema endpoints.
+- POST /v1/intercept, POST /v1/decide, and legacy POST /v1/decisions/evaluate
+  decision evaluation flow.
+- GET /v1/decisions/{id} in-memory decision retrieval.
+- POST /v1/execute safe mock connector execution for an allowed ticketing action.
+- GET /v1/audit/events audit JSONL readback.
+- GET /v1/policies signed policy summary readback.
+- POST /v1/approvals/{id}/approve and POST /v1/approvals/{id}/deny remain covered
+  by Phase 10 API tests against the same FastAPI app.
+- GET /v1/dashboard/summary operational summary.
+- Mock JWT authentication, invalid token rejection, scoped RBAC denial, and per-user
+  route rate limiting.
+- Malformed payload validation and unknown decision 404 handling.
+- OpenAPI request examples for decision and approval workflows.
+
+Final full-suite command:
+uv run pytest
+
+Full-suite result:
+140 passed, 1 warning
+
+Known warning:
+StarletteDeprecationWarning from FastAPI TestClient importing Starlette TestClient with
+the installed httpx stack. This warning existed before Phase 12 and does not indicate
+a Phase 12 test failure.

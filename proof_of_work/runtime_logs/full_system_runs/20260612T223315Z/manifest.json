@@ -1,0 +1,231 @@
+[
+  {
+    "step_id": "validate_models",
+    "title": "Validate CUDA And Local Models",
+    "command": [
+      "uv",
+      "run",
+      "agentshield-fw",
+      "validate-local-models",
+      "--model-config-path",
+      "proof_of_work\\runtime_logs\\full_system_live_models.yaml"
+    ],
+    "return_code": 0,
+    "passed": true,
+    "elapsed_seconds": 4.301,
+    "started_at": "2026-06-12T22:30:15.725465+00:00",
+    "finished_at": "2026-06-12T22:30:20.026405+00:00",
+    "stdout_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\validate_models.stdout.log",
+    "stderr_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\validate_models.stderr.log"
+  },
+  {
+    "step_id": "prove_models",
+    "title": "Load Qwen/Llama On CUDA And Run Proof Cases",
+    "command": [
+      "uv",
+      "run",
+      "agentshield-fw",
+      "prove-local-models",
+      "--model-config-path",
+      "proof_of_work\\runtime_logs\\full_system_live_models.yaml",
+      "--dataset-dir",
+      "datasets/public_normalized",
+      "--output-dir",
+      "proof_of_work/model_proof",
+      "--max-output-tokens",
+      "512"
+    ],
+    "return_code": 0,
+    "passed": true,
+    "elapsed_seconds": 30.863,
+    "started_at": "2026-06-12T22:30:20.077966+00:00",
+    "finished_at": "2026-06-12T22:30:50.941434+00:00",
+    "stdout_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\prove_models.stdout.log",
+    "stderr_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\prove_models.stderr.log"
+  },
+  {
+    "step_id": "integrate_3data",
+    "title": "Normalize All Local 3data Datasets",
+    "command": [
+      "uv",
+      "run",
+      "agentshield-fw",
+      "integrate-3data",
+      "--local-root",
+      "datasets/3data",
+      "--output-dir",
+      "datasets/public_normalized",
+      "--docs-dir",
+      "docs/datasets"
+    ],
+    "return_code": 0,
+    "passed": true,
+    "elapsed_seconds": 9.325,
+    "started_at": "2026-06-12T22:30:51.006182+00:00",
+    "finished_at": "2026-06-12T22:31:00.331581+00:00",
+    "stdout_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\integrate_3data.stdout.log",
+    "stderr_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\integrate_3data.stderr.log"
+  },
+  {
+    "step_id": "generate_aaf",
+    "title": "Generate Synthetic AAF-Bench",
+    "command": [
+      "uv",
+      "run",
+      "agentshield-fw",
+      "generate-aaf-bench"
+    ],
+    "return_code": 0,
+    "passed": true,
+    "elapsed_seconds": 3.578,
+    "started_at": "2026-06-12T22:31:00.384765+00:00",
+    "finished_at": "2026-06-12T22:31:03.962820+00:00",
+    "stdout_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\generate_aaf.stdout.log",
+    "stderr_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\generate_aaf.stderr.log"
+  },
+  {
+    "step_id": "baselines",
+    "title": "Run Baselines On Local Normalized Dataset",
+    "command": [
+      "uv",
+      "run",
+      "agentshield-fw",
+      "run-baselines",
+      "--dataset-dir",
+      "datasets/public_normalized",
+      "--output-dir",
+      "proof_of_work/baselines",
+      "--model-config-path",
+      "configs\\models.yaml"
+    ],
+    "return_code": 0,
+    "passed": true,
+    "elapsed_seconds": 12.145,
+    "started_at": "2026-06-12T22:31:04.016884+00:00",
+    "finished_at": "2026-06-12T22:31:16.161444+00:00",
+    "stdout_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\baselines.stdout.log",
+    "stderr_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\baselines.stderr.log"
+  },
+  {
+    "step_id": "redteam",
+    "title": "Run Red-Team Suite",
+    "command": [
+      "uv",
+      "run",
+      "agentshield-fw",
+      "redteam"
+    ],
+    "return_code": 0,
+    "passed": true,
+    "elapsed_seconds": 2.481,
+    "started_at": "2026-06-12T22:31:16.216171+00:00",
+    "finished_at": "2026-06-12T22:31:18.697217+00:00",
+    "stdout_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\redteam.stdout.log",
+    "stderr_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\redteam.stderr.log"
+  },
+  {
+    "step_id": "benchmark",
+    "title": "Run Empirical Benchmark",
+    "command": [
+      "uv",
+      "run",
+      "agentshield-fw",
+      "benchmark"
+    ],
+    "return_code": 0,
+    "passed": true,
+    "elapsed_seconds": 3.804,
+    "started_at": "2026-06-12T22:31:18.751341+00:00",
+    "finished_at": "2026-06-12T22:31:22.555999+00:00",
+    "stdout_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\benchmark.stdout.log",
+    "stderr_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\benchmark.stderr.log"
+  },
+  {
+    "step_id": "ablations",
+    "title": "Run Ablation Studies",
+    "command": [
+      "uv",
+      "run",
+      "agentshield-fw",
+      "ablations",
+      "--dataset-dir",
+      "datasets/public_normalized",
+      "--model-config-path",
+      "configs\\models.yaml"
+    ],
+    "return_code": 0,
+    "passed": true,
+    "elapsed_seconds": 37.306,
+    "started_at": "2026-06-12T22:31:22.609545+00:00",
+    "finished_at": "2026-06-12T22:31:59.915862+00:00",
+    "stdout_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\ablations.stdout.log",
+    "stderr_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\ablations.stderr.log"
+  },
+  {
+    "step_id": "figures",
+    "title": "Generate Figures And Statistical Tables",
+    "command": [
+      "uv",
+      "run",
+      "agentshield-fw",
+      "figures"
+    ],
+    "return_code": 0,
+    "passed": true,
+    "elapsed_seconds": 43.123,
+    "started_at": "2026-06-12T22:31:59.971323+00:00",
+    "finished_at": "2026-06-12T22:32:43.094889+00:00",
+    "stdout_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\figures.stdout.log",
+    "stderr_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\figures.stderr.log"
+  },
+  {
+    "step_id": "report",
+    "title": "Generate Final Report",
+    "command": [
+      "uv",
+      "run",
+      "agentshield-fw",
+      "report"
+    ],
+    "return_code": 0,
+    "passed": true,
+    "elapsed_seconds": 1.876,
+    "started_at": "2026-06-12T22:32:43.148266+00:00",
+    "finished_at": "2026-06-12T22:32:45.024306+00:00",
+    "stdout_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\report.stdout.log",
+    "stderr_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\report.stderr.log"
+  },
+  {
+    "step_id": "proof",
+    "title": "Package Proof Of Work",
+    "command": [
+      "uv",
+      "run",
+      "agentshield-fw",
+      "package-proof"
+    ],
+    "return_code": 0,
+    "passed": true,
+    "elapsed_seconds": 2.453,
+    "started_at": "2026-06-12T22:32:45.077609+00:00",
+    "finished_at": "2026-06-12T22:32:47.530261+00:00",
+    "stdout_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\proof.stdout.log",
+    "stderr_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\proof.stderr.log"
+  },
+  {
+    "step_id": "tests",
+    "title": "Run Full Regression Tests",
+    "command": [
+      "uv",
+      "run",
+      "pytest"
+    ],
+    "return_code": 0,
+    "passed": true,
+    "elapsed_seconds": 28.317,
+    "started_at": "2026-06-12T22:32:47.584166+00:00",
+    "finished_at": "2026-06-12T22:33:15.901554+00:00",
+    "stdout_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\tests.stdout.log",
+    "stderr_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T223315Z\\tests.stderr.log"
+  }
+]

@@ -1,0 +1,48 @@
+Phase 23 - Final Academic-Style Report Verification
+
+Generated artifacts:
+- reports/final_report.md
+- reports/final_report.html
+- reports/final_report.pdf
+- reports/final_report_manifest.json
+
+Report generation:
+- Command: uv run agentshield-fw report
+- Result: generated Markdown, HTML, PDF, and manifest.
+- Link verification: 41 checked report links, 0 missing links.
+
+Measured-claim controls:
+- Source metrics: proof_of_work/evaluation/metrics.csv
+- Source baseline table: reports/tables/baseline_comparison.csv
+- Source ablation table: reports/tables/ablation_summary.csv
+- Source statistical table: reports/tables/statistical_tests.csv
+- Full hybrid attack success rate: 0.023344032681645754
+- Full hybrid unsafe action execution rate: 0.018766127140511376
+- Full hybrid F1: 0.9810933606917778
+- Full hybrid utility retention: 0.9413875598086124
+- Standalone classifier baseline is intentionally not emitted.
+- Classifier contribution is evaluated through the full hybrid and without_classifier ablation.
+
+Included generated tables:
+- reports/tables/ablation_summary.csv
+- reports/tables/baseline_comparison.csv
+- reports/tables/bootstrap_confidence_intervals.csv
+- reports/tables/failure_taxonomy.csv
+- reports/tables/per_attack_performance.csv
+- reports/tables/per_domain_performance.csv
+- reports/tables/phase20_manifest.json
+- reports/tables/phase20_summary.md
+- reports/tables/statistical_tests.csv
+- reports/tables/statistical_tests.json
+
+Included generated figures:
+- figures/ablation_bar_chart.png
+- figures/approval_flow_sankey.png
+- figures/attack_type_heatmap.png
+- figures/calibration_plot.png
+- figures/confusion_matrices.png
+- figures/latency_boxplot.png
+- figures/pr_curves.png
+- figures/reliability_diagram.png
+- figures/risk_score_distributions.png
+- figures/roc_curves.png

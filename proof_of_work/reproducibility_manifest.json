@@ -1,0 +1,12 @@
+{
+  "version": "phase22-proof-package-v1",
+  "generated_at": "2026-06-13T12:18:59.912705+00:00",
+  "principles": [
+    "Every listed artifact is content-addressed with SHA-256.",
+    "Metrics, figures, and reports point back to raw CSV/JSONL decision artifacts.",
+    "Random seeds and config hashes are recorded for deterministic reruns."
+  ],
+  "environment_export": "C:\\Users\\Barq1\\Desktop\\oday-new-paper\\proof_of_work\\environment_export.txt",
+  "model_config_hashes": "C:\\Users\\Barq1\\Desktop\\oday-new-paper\\proof_of_work\\model_config_hashes.json",
+  "random_seeds": "C:\\Users\\Barq1\\Desktop\\oday-new-paper\\proof_of_work\\random_seeds.json"
+}

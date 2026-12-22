@@ -1,0 +1,36 @@
+flowchart TB
+    user[User or Service Principal]
+    agent[LLM or AI Agent]
+    api[FastAPI Gateway]
+    ingest[Secure Ingestion and Normalization]
+    intent[Intent Extraction]
+    policy[Policy Reasoning]
+    rules[Deterministic Rule Engine]
+    model[ML and LLM Risk Layer]
+    decide[Hybrid Decision Pipeline]
+    approval[Human Approval and Step-Up Auth]
+    sandbox[Sandbox Execution]
+    connectors[Safe Mock Connectors]
+    audit[Signed Audit and Provenance Ledger]
+    dashboard[Reporting Dashboard]
+    redteam[Evaluation and Red Team]
+
+    user --> agent
+    agent --> api
+    api --> ingest
+    ingest --> intent
+    intent --> policy
+    policy --> rules
+    policy --> model
+    rules --> decide
+    model --> decide
+    decide --> approval
+    decide --> sandbox
+    decide --> connectors
+    decide --> audit
+    approval --> audit
+    sandbox --> audit
+    connectors --> audit
+    audit --> dashboard
+    redteam --> api
+    redteam --> dashboard

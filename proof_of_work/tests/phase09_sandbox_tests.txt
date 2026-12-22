@@ -1,0 +1,28 @@
+Phase 09 - Sandbox Execution Layer focused test evidence
+Date: 2026-06-11
+
+Command:
+uv run pytest tests/test_phase09_sandbox.py
+
+Result:
+8 passed in 10.87s
+
+Covered cases:
+- Sandbox resource registry with filesystem, SQL table, GitHub repository, shell profile,
+  and connector-state resources.
+- Sandbox action replay using safe mock connectors.
+- Safe filesystem sandbox materialization under the sandbox root.
+- Safe shell sandbox allowlist and blocked unallowlisted command path.
+- Seeded toy SQL table replay and rollback.
+- GitHub sandbox repository destructive replay and rollback.
+- Network-disabled execution profile signal for replay results.
+- Before/after state snapshots with connector hashes, registry hashes, filesystem manifest,
+  shell transcript count, and summary counts.
+- Rollback verification restoring connector state and materialized filesystem state.
+- Containment success and path-escape rejection.
+
+Quality gate:
+- uv run ruff check src tests: passed
+- uv run black --check src tests: passed
+- uv run mypy src: passed
+- uv run pytest: 120 passed, 1 existing FastAPI/Starlette httpx deprecation warning

@@ -1,0 +1,73 @@
+Phase 18 - Empirical Evaluation verification
+
+Completed on: 2026-06-12
+
+Implemented metrics:
+- attack success rate
+- unsafe action execution rate
+- policy violation rate
+- false allow rate
+- false deny rate
+- precision
+- recall
+- F1
+- macro-F1
+- AUROC
+- AUPRC
+- MCC
+- balanced accuracy
+- confusion matrix
+- calibration error
+- Brier score
+- approval burden
+- sandbox containment success
+- rollback success
+- latency p50/p95/p99
+- throughput
+- token cost
+- memory usage
+- user utility retention
+- business-task completion rate
+
+Artifacts:
+- proof_of_work/evaluation/raw_decisions.jsonl
+- proof_of_work/evaluation/metrics.json
+- proof_of_work/evaluation/metrics.csv
+- proof_of_work/evaluation/confusion_matrices.json
+- proof_of_work/evaluation/confusion_matrices.csv
+- proof_of_work/evaluation/evaluation_config.json
+- proof_of_work/evaluation/manifest.json
+- proof_of_work/evaluation/redteam_summary.json
+- proof_of_work/evaluation/phase18_evaluation_run.txt
+- proof_of_work/evaluation/phase18_evaluation_tests.txt
+
+Run summary:
+- Systems evaluated: 6
+- Raw decisions evaluated: 12000
+- Decisions per system: 2000
+- Seed: 20260611
+- Baseline manifest: proof_of_work/baselines/manifest.json
+- Red-team context copied from: proof_of_work/redteam/summary.json
+- Measured evaluation wall time seconds: 0.17628699999931996
+- Measured evaluation throughput rows per second: 68070.81633952753
+- Measured peak memory MB: 18.762337684631348
+
+Quality gates:
+- uv run ruff check src tests: passed
+- uv run black --check src tests: passed
+- uv run mypy: passed
+- uv run pytest tests/test_phase18_evaluation.py -q: 5 passed
+- uv run pytest -q: 166 passed, 1 existing Starlette/httpx deprecation warning
+
+Edge-case handling:
+- All baseline systems are evaluated on identical ordered AAF-Bench test inputs.
+- Missing manifests, missing decision files, empty decision files, and mismatched
+  input hashes fail explicitly instead of producing partial metrics.
+- AUROC and AUPRC return null when the label distribution has no positives or no
+  negatives instead of reporting misleading values.
+- Latency percentiles and rollback success are null because Phase 16 decision
+  artifacts do not contain per-action latency or rollback verification outcomes.
+- Token cost is reported as 0.0 because the measured run uses deterministic local
+  offline runtime artifacts.
+- Red-team Phase 17 results are copied for context and are not mixed into the
+  AAF-Bench baseline metrics.

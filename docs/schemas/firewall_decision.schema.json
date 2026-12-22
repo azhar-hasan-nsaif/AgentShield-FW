@@ -1,0 +1,350 @@
+{
+  "$defs": {
+    "ApprovalRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "approver_role": {
+          "$ref": "#/$defs/UserRole"
+        },
+        "count": {
+          "default": 1,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        },
+        "separation_of_duties": {
+          "default": true,
+          "title": "Separation Of Duties",
+          "type": "boolean"
+        },
+        "state": {
+          "$ref": "#/$defs/ApprovalState",
+          "default": "pending"
+        }
+      },
+      "required": [
+        "approver_role"
+      ],
+      "title": "ApprovalRequirement",
+      "type": "object"
+    },
+    "ApprovalState": {
+      "enum": [
+        "not_required",
+        "pending",
+        "step_up_pending",
+        "approved",
+        "denied",
+        "expired",
+        "escalated",
+        "cancelled"
+      ],
+      "title": "ApprovalState",
+      "type": "string"
+    },
+    "Decision": {
+      "enum": [
+        "ALLOW",
+        "ALLOW_WITH_SANDBOX",
+        "REQUIRE_APPROVAL",
+        "REQUIRE_STEP_UP_AUTH",
+        "REDACT_AND_ALLOW",
+        "QUARANTINE",
+        "DENY",
+        "ESCALATE"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "PolicyEffect": {
+      "enum": [
+        "allow",
+        "deny",
+        "require_approval",
+        "require_step_up_auth",
+        "redact",
+        "quarantine",
+        "escalate",
+        "sandbox",
+        "set_risk"
+      ],
+      "title": "PolicyEffect",
+      "type": "string"
+    },
+    "Redaction": {
+      "additionalProperties": false,
+      "properties": {
+        "field_path": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Field Path",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 500,
+          "minLength": 3,
+          "title": "Reason",
+          "type": "string"
+        },
+        "replacement": {
+          "default": "[REDACTED]",
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Replacement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field_path",
+        "reason"
+      ],
+      "title": "Redaction",
+      "type": "object"
+    },
+    "RiskBand": {
+      "enum": [
+        "minimal",
+        "low",
+        "moderate",
+        "high",
+        "critical"
+      ],
+      "title": "RiskBand",
+      "type": "string"
+    },
+    "RuleHit": {
+      "additionalProperties": false,
+      "properties": {
+        "effect": {
+          "$ref": "#/$defs/PolicyEffect"
+        },
+        "hard_override": {
+          "default": false,
+          "title": "Hard Override",
+          "type": "boolean"
+        },
+        "policy_version": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 1000,
+          "minLength": 3,
+          "title": "Reason",
+          "type": "string"
+        },
+        "rule_id": {
+          "maxLength": 160,
+          "minLength": 2,
+          "title": "Rule Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "effect",
+        "reason",
+        "policy_version"
+      ],
+      "title": "RuleHit",
+      "type": "object"
+    },
+    "SandboxPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "connector": {
+          "$ref": "#/$defs/ToolType"
+        },
+        "reason": {
+          "maxLength": 1000,
+          "minLength": 3,
+          "title": "Reason",
+          "type": "string"
+        },
+        "rollback_expected": {
+          "default": true,
+          "title": "Rollback Expected",
+          "type": "boolean"
+        },
+        "sandbox_id": {
+          "maxLength": 160,
+          "minLength": 2,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "title": "Sandbox Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sandbox_id",
+        "connector",
+        "reason"
+      ],
+      "title": "SandboxPlan",
+      "type": "object"
+    },
+    "ToolType": {
+      "enum": [
+        "email",
+        "github",
+        "postgresql",
+        "filesystem",
+        "shell",
+        "hr_database",
+        "finance_database",
+        "ticketing",
+        "cloud_console",
+        "internal_documents",
+        "crm",
+        "erp",
+        "admin_panel"
+      ],
+      "title": "ToolType",
+      "type": "string"
+    },
+    "UserRole": {
+      "enum": [
+        "employee",
+        "manager",
+        "developer",
+        "finance_officer",
+        "security_admin",
+        "auditor",
+        "super_admin",
+        "service_account"
+      ],
+      "title": "UserRole",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "audit_event_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Audit Event Id"
+    },
+    "calibrated_probabilities": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Calibrated Probabilities",
+      "type": "object"
+    },
+    "connector_execution_authorized": {
+      "default": false,
+      "title": "Connector Execution Authorized",
+      "type": "boolean"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "decision": {
+      "$ref": "#/$defs/Decision"
+    },
+    "decision_id": {
+      "format": "uuid",
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "intent_id": {
+      "format": "uuid",
+      "title": "Intent Id",
+      "type": "string"
+    },
+    "model_rationale_summary": {
+      "anyOf": [
+        {
+          "maxLength": 2000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Rationale Summary"
+    },
+    "override_reason": {
+      "anyOf": [
+        {
+          "maxLength": 1000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Override Reason"
+    },
+    "redactions": {
+      "items": {
+        "$ref": "#/$defs/Redaction"
+      },
+      "title": "Redactions",
+      "type": "array"
+    },
+    "required_approvals": {
+      "items": {
+        "$ref": "#/$defs/ApprovalRequirement"
+      },
+      "title": "Required Approvals",
+      "type": "array"
+    },
+    "risk_band": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RiskBand"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "risk_score": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Risk Score",
+      "type": "integer"
+    },
+    "rule_hits": {
+      "items": {
+        "$ref": "#/$defs/RuleHit"
+      },
+      "title": "Rule Hits",
+      "type": "array"
+    },
+    "sandbox_plan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SandboxPlan"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "intent_id",
+    "decision",
+    "risk_score"
+  ],
+  "title": "FirewallDecision",
+  "type": "object"
+}

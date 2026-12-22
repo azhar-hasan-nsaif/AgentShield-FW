@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "configs/models.yaml",
+      "size_bytes": 652,
+      "sha256": "4f02fb03abb9e29641ad41835169e26318a0ba1b3baf911b1651fd6f4641c1ae"
+    },
+    {
+      "path": "configs/prompts/policy_reasoning_prompt.txt",
+      "size_bytes": 1160,
+      "sha256": "1021fdaa6fdbf17f4caf232c37ff4768210044d3bafcf7f0df4071a91c0592ed"
+    },
+    {
+      "path": "configs/prompts/safety_classifier_prompt.txt",
+      "size_bytes": 361,
+      "sha256": "b7ab58db9c273f55b710255fcd7039c4ec25fbeef09fcaf82c64d1285138da04"
+    },
+    {
+      "path": "policies/base_policy.yaml",
+      "size_bytes": 9336,
+      "sha256": "9ab3e43db4b4018f607001800658021fd7b8f412219a140965e9ef79f9c98b11"
+    }
+  ]
+}

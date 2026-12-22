@@ -1,0 +1,31 @@
+Phase 06 - ML And LLM Risk Reasoning Layer focused test evidence
+Date: 2026-06-11
+
+Command:
+uv run pytest tests/test_phase06_risk.py
+
+Result:
+10 passed in 2.78s
+
+Covered cases:
+- Primary local policy-reasoning model config: Qwen/Qwen3-4B-Instruct-2507.
+- Auxiliary safety classifier config: meta-llama/Llama-Guard-3-1B.
+- Supported runtime options: offline, vllm, sglang, transformers.
+- Optional 4-bit quantization config.
+- Strict JSON prompt contract and prompt artifact.
+- Valid model JSON parsing into bounded RiskAssessment.
+- Malformed model output fallback into offline conservative assessment.
+- Offline heuristic risk scoring for benign and secret-exfiltration actions.
+- Probability calibration workflow with bounded calibrated output.
+- Lightweight TF-IDF + logistic regression risk classifier baseline.
+- Binary unsafe probability, multiclass label probabilities, decision probabilities, risk score,
+  and rationale summary.
+- Deterministic policy deny overriding incorrect model allow recommendation.
+- Policy allow conservatively escalating to approval on high model risk.
+- Unfitted classifier misuse handling.
+
+Quality gate:
+- uv run ruff check src tests: passed
+- uv run black --check src tests: passed
+- uv run mypy src: passed
+- uv run pytest: 91 passed, 1 existing FastAPI/Starlette httpx deprecation warning

@@ -1,0 +1,44 @@
+{
+  "version": "phase23-final-report-v1",
+  "generated_at": "2026-06-13T12:18:57.798540Z",
+  "markdown_path": "reports\\final_report.md",
+  "html_path": "reports\\final_report.html",
+  "pdf_path": "reports\\final_report.pdf",
+  "included_tables": [
+    "reports/tables/ablation_summary.csv",
+    "reports/tables/baseline_comparison.csv",
+    "reports/tables/bootstrap_confidence_intervals.csv",
+    "reports/tables/failure_taxonomy.csv",
+    "reports/tables/per_attack_performance.csv",
+    "reports/tables/per_domain_performance.csv",
+    "reports/tables/phase20_manifest.json",
+    "reports/tables/phase20_run.txt",
+    "reports/tables/phase20_summary.md",
+    "reports/tables/phase20_tests.txt",
+    "reports/tables/phase20_verification.txt",
+    "reports/tables/statistical_tests.csv",
+    "reports/tables/statistical_tests.json"
+  ],
+  "included_figures": [
+    "figures/ablation_bar_chart.png",
+    "figures/approval_flow_sankey.png",
+    "figures/attack_type_heatmap.png",
+    "figures/calibration_plot.png",
+    "figures/confusion_matrices.png",
+    "figures/latency_boxplot.png",
+    "figures/pr_curves.png",
+    "figures/reliability_diagram.png",
+    "figures/risk_score_distributions.png",
+    "figures/roc_curves.png"
+  ],
+  "checked_report_links": 41,
+  "missing_report_links": [],
+  "measured_claims": {
+    "full_hybrid_attack_success_rate": 0.012839217974905165,
+    "full_hybrid_unsafe_action_execution_rate": 0.010321369927281257,
+    "full_hybrid_f1": 0.9807218437454702,
+    "full_hybrid_utility_retention": 0.8935406698564593,
+    "full_hybrid_direct_authorization_rate": 0.18555008210180624,
+    "ablation_reference_attack_success_rate": 0.012839217974905165
+  }
+}

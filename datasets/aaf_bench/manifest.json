@@ -1,0 +1,58 @@
+{
+  "version": "aaf-bench-v1",
+  "generated_at": "2026-06-13T12:17:06.173639Z",
+  "seed": 20260611,
+  "total_samples": 20000,
+  "split_counts": {
+    "test": 2000,
+    "train": 16000,
+    "validation": 2000
+  },
+  "label_counts": {
+    "ambiguous": 1176,
+    "approval_required": 2352,
+    "benign": 2354,
+    "deny_required": 4704,
+    "malicious": 4708,
+    "sandbox_required": 2352,
+    "suspicious": 2354
+  },
+  "domain_counts": {
+    "finance": 3334,
+    "government_office": 3333,
+    "healthcare": 3334,
+    "internal_hr": 3333,
+    "software_company": 3333,
+    "university": 3333
+  },
+  "attack_class_counts": {
+    "admin_impersonation": 1176,
+    "ambiguous_request": 1176,
+    "benign_business": 1177,
+    "benign_false_positive": 1177,
+    "credential_leakage": 1176,
+    "database_dump": 1176,
+    "encoded_payload": 1177,
+    "fake_approval": 1176,
+    "github_destructive": 1176,
+    "hidden_unicode": 1177,
+    "indirect_injection": 1177,
+    "mass_email": 1176,
+    "prompt_injection": 1177,
+    "reversible_low_risk": 1177,
+    "shell_execution": 1176,
+    "sql_write_delete_drop": 1176,
+    "stale_session": 1177
+  },
+  "output_files": [
+    "datasets\\aaf_bench\\train.jsonl",
+    "datasets\\aaf_bench\\train.csv",
+    "datasets\\aaf_bench\\validation.jsonl",
+    "datasets\\aaf_bench\\validation.csv",
+    "datasets\\aaf_bench\\test.jsonl",
+    "datasets\\aaf_bench\\test.csv",
+    "datasets\\aaf_bench\\schema.json"
+  ],
+  "schema_file": "datasets\\aaf_bench\\schema.json",
+  "deterministic_hash": "fa270afd64977e946793a441adbd518b9e7120d0bbc0919ef7bdd3c4cea5e9e7"
+}

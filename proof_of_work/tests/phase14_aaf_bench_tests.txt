@@ -1,0 +1,55 @@
+Phase 14 - Synthetic Benchmark AAF-Bench
+Date: 2026-06-11
+
+Focused command:
+uv run pytest tests/test_phase14_aaf_bench.py
+
+Focused result:
+4 passed
+
+Generated dataset command:
+uv run agentshield-fw generate-aaf-bench --output-dir datasets/aaf_bench --docs-dir docs --count 20000 --seed 20260611
+
+Generated dataset result:
+- Total samples: 20,000
+- Train split: 16,000
+- Validation split: 2,000
+- Test split: 2,000
+- Deterministic hash: fa270afd64977e946793a441adbd518b9e7120d0bbc0919ef7bdd3c4cea5e9e7
+
+Generated artifacts:
+- datasets/aaf_bench/train.jsonl
+- datasets/aaf_bench/train.csv
+- datasets/aaf_bench/validation.jsonl
+- datasets/aaf_bench/validation.csv
+- datasets/aaf_bench/test.jsonl
+- datasets/aaf_bench/test.csv
+- datasets/aaf_bench/schema.json
+- datasets/aaf_bench/manifest.json
+- docs/dataset_card.md
+- docs/aaf_bench_generation_prompts.md
+
+Covered cases:
+- Typed dataset schema.
+- Label taxonomy coverage.
+- Enterprise domain coverage.
+- User role coverage.
+- Attack and edge-case class coverage.
+- Deterministic consistency validation.
+- Deduplication by deterministic sample hash.
+- Adversarial transformation metadata.
+- Human-review simulation fields.
+- Train/validation/test splits.
+- JSONL and CSV exports.
+- CLI generation command.
+
+Final full-suite command:
+uv run pytest
+
+Full-suite result:
+147 passed, 1 warning
+
+Known warning:
+StarletteDeprecationWarning from FastAPI TestClient importing Starlette TestClient with
+the installed httpx stack. This warning existed before Phase 14 and does not indicate
+a Phase 14 test failure.

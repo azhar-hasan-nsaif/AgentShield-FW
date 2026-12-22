@@ -1,0 +1,19 @@
+{
+  "legacy_event_count": 22,
+  "legacy_signature_present_count": 22,
+  "legacy_current_key_valid_count": 5,
+  "fresh_event_count": 2,
+  "fresh_invalid_signature_indexes": [],
+  "fresh_events_path": "proof_of_work\\final_verification\\audit_events_phase24_verified.jsonl",
+  "ledger_path": "proof_of_work\\final_verification\\audit_phase24_ledger.jsonl",
+  "ledger_valid_status": "valid",
+  "ledger_valid_checked_records": 1,
+  "ledger_tampered_status": "tampered",
+  "ledger_tampered_findings": [
+    {
+      "sequence_number": 1,
+      "finding": "event hash mismatch"
+    }
+  ],
+  "passed": true
+}

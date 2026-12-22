@@ -1,0 +1,29 @@
+[
+  {
+    "step_id": "prove_models",
+    "title": "Load Qwen/Llama On CUDA And Run 32 Proof Samples",
+    "command": [
+      "uv",
+      "run",
+      "agentshield-fw",
+      "prove-local-models",
+      "--model-config-path",
+      "proof_of_work\\runtime_logs\\full_system_live_models.yaml",
+      "--dataset-dir",
+      "datasets/public_normalized",
+      "--output-dir",
+      "proof_of_work/model_proof",
+      "--max-output-tokens",
+      "512",
+      "--sample-count",
+      "32"
+    ],
+    "return_code": 0,
+    "passed": true,
+    "elapsed_seconds": 261.766,
+    "started_at": "2026-06-12T23:52:34.583366+00:00",
+    "finished_at": "2026-06-12T23:56:56.349107+00:00",
+    "stdout_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T235656Z\\prove_models.stdout.log",
+    "stderr_log": "proof_of_work\\runtime_logs\\full_system_runs\\20260612T235656Z\\prove_models.stderr.log"
+  }
+]

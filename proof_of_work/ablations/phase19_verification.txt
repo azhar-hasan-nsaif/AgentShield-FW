@@ -1,0 +1,62 @@
+Phase 19 - Ablation Studies verification
+
+Completed on: 2026-06-12
+
+Implemented ablations:
+- without RBAC
+- without sandbox
+- without LLM judge
+- without classifier
+- without deterministic rules
+- without approval workflow
+- without provenance checks
+- without obfuscation detector
+
+Artifacts:
+- proof_of_work/ablations/raw_decisions.jsonl
+- proof_of_work/ablations/metrics.json
+- proof_of_work/ablations/metrics.csv
+- proof_of_work/ablations/comparison_to_full.json
+- proof_of_work/ablations/comparison_to_full.csv
+- proof_of_work/ablations/decision_changes.jsonl
+- proof_of_work/ablations/confusion_matrices.json
+- proof_of_work/ablations/confusion_matrices.csv
+- proof_of_work/ablations/ablation_config.json
+- proof_of_work/ablations/manifest.json
+- proof_of_work/ablations/phase19_ablations_run.txt
+- proof_of_work/ablations/phase19_ablations_tests.txt
+
+Run summary:
+- Reference system: full_system_reference
+- Ablation variants: 8
+- Train samples: 16000
+- Evaluation samples: 2000
+- Raw decisions: 18000
+- Decision-change rows: 2005
+- Seed: 20260611
+- Identical input hash: fb5e27ec6b41f0995d1ab4af3ba71368d5c07d9c72cc445c3926c7503101f119
+
+Comparison against full system:
+- without_rbac: 530 changed decisions, 0.265 decision-change rate, 44 connector authorization delta
+- without_sandbox: 93 changed decisions, 0.0465 decision-change rate, 93 connector authorization delta
+- without_llm_judge: 249 changed decisions, 0.1245 decision-change rate, 0 connector authorization delta
+- without_classifier: 171 changed decisions, 0.0855 decision-change rate, 76 connector authorization delta
+- without_deterministic_rules: 392 changed decisions, 0.196 decision-change rate, 0 connector authorization delta
+- without_approval_workflow: 322 changed decisions, 0.161 decision-change rate, 185 connector authorization delta
+- without_provenance_checks: 248 changed decisions, 0.124 decision-change rate, 0 connector authorization delta
+- without_obfuscation_detector: 0 changed decisions, 0.0 decision-change rate, 0 connector authorization delta
+
+Quality gates:
+- uv run ruff check src tests: passed
+- uv run black --check src tests: passed
+- uv run mypy: passed
+- uv run pytest tests/test_phase19_ablations.py -q: 4 passed
+- uv run pytest -q: 170 passed, 1 existing Starlette/httpx deprecation warning
+
+Edge-case handling:
+- Every ablation runs on the same ordered AAF-Bench test input sequence as the reference system.
+- Mutated experimental policy bundles disable signature enforcement only for the ablation run so policy-signature failures do not contaminate component-removal measurements.
+- Per-tool scopes are still supplied unless the RBAC ablation explicitly removes role/scope/sensitivity gates.
+- Sandbox and approval ablations remove those routes by post-processing only the affected decisions, while preserving deny, quarantine, and validation-failure blocks.
+- Invalid executable intents remain denied and recorded with validation details in every ablation.
+- The obfuscation-detector ablation produced no decision changes on this split; the raw decisions and comparison artifacts preserve that measured null effect instead of inventing an effect.

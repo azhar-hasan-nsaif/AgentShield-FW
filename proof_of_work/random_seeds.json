@@ -1,0 +1,29 @@
+{
+  "seeds": [
+    {
+      "source": "proof_of_work/ablations/manifest.json",
+      "field": "seed",
+      "value": 20260611
+    },
+    {
+      "source": "proof_of_work/baselines/manifest.json",
+      "field": "seed",
+      "value": 20260611
+    },
+    {
+      "source": "proof_of_work/evaluation/manifest.json",
+      "field": "seed",
+      "value": 20260611
+    },
+    {
+      "source": "proof_of_work/manifest.json",
+      "field": "random_seeds_path",
+      "value": "proof_of_work/random_seeds.json"
+    },
+    {
+      "source": "reports/tables/phase20_manifest.json",
+      "field": "seed",
+      "value": 20260612
+    }
+  ]
+}

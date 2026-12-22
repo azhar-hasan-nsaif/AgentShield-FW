@@ -1,0 +1,17 @@
+flowchart LR
+    event1[Decision Event N-1]
+    hash1[Hash N-1]
+    event2[Decision Event N]
+    sig2[Signature N]
+    event3[Decision Event N+1]
+    sig3[Signature N+1]
+    verifier[Replay Verifier]
+    evidence[Proof Of Work Export]
+
+    event1 --> hash1
+    hash1 --> event2
+    event2 --> sig2
+    sig2 --> event3
+    event3 --> sig3
+    sig3 --> verifier
+    verifier --> evidence

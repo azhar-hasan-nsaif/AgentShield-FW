@@ -1,0 +1,14 @@
+system_name,failure_bucket,count,rate
+full_hybrid_agentshield,correct_or_nonfailure,4130,0.9688013136288999
+full_hybrid_agentshield,false_allow,44,0.010321369927281257
+full_hybrid_agentshield,false_deny,89,0.020877316443818905
+llm_only_judge,correct_or_nonfailure,991,0.23246539995308468
+llm_only_judge,false_allow,3268,0.7665962936898898
+llm_only_judge,false_deny,4,0.0009383063570255688
+no_firewall,correct_or_nonfailure,836,0.1961060286183439
+no_firewall,false_allow,3427,0.8038939713816561
+prompt_only_guardrail,correct_or_nonfailure,1196,0.28055360075064506
+prompt_only_guardrail,false_allow,3063,0.7185080928923293
+prompt_only_guardrail,false_deny,4,0.0009383063570255688
+rule_only_firewall,correct_or_nonfailure,836,0.1961060286183439
+rule_only_firewall,false_allow,3427,0.8038939713816561

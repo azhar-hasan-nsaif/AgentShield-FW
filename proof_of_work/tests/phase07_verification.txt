@@ -1,0 +1,27 @@
+Phase 07 verification summary
+Date: 2026-06-11
+
+Implemented:
+- src/agentshield_fw/core/pipeline.py
+  - HybridPipelineConfig and PipelineThresholds
+  - run_hybrid_decision_pipeline orchestration
+  - classifier/risk-model blending
+  - threshold-based conservative risk routing
+  - decision trace schema
+  - signed audit event schema and JSONL writer
+  - route mapping for allow, sandbox, approval, step-up, redaction, quarantine, deny, escalation
+- src/agentshield_fw/api/app.py
+  - POST /v1/decisions/evaluate
+- tests/test_phase07_pipeline.py
+
+Verification:
+- Focused Phase 07 tests: 5 passed
+- Full test suite: 96 passed
+- Ruff: passed
+- Black check: passed
+- Mypy: passed
+
+Notes:
+- Deterministic policy remains authoritative. Conflicting deterministic rules select the safest
+  decision, and model/classifier output can only conservatively raise risk for direct allows.
+- Audit events are HMAC-signed and appended as JSONL for later reporting and dashboard phases.

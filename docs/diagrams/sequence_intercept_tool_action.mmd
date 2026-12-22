@@ -1,0 +1,33 @@
+sequenceDiagram
+    autonumber
+    participant User
+    participant Agent
+    participant API as AgentShield API
+    participant Ingest as Ingestion
+    participant Intent as Intent Extractor
+    participant Rules as Rule Engine
+    participant Risk as ML/LLM Risk
+    participant Audit as Audit Ledger
+    participant Tool as Safe Connector
+
+    User->>Agent: Business request
+    Agent->>API: Proposed tool action
+    API->>Ingest: Validate envelope and normalize
+    Ingest->>Intent: Build Action Intent Object
+    Intent->>Rules: Evaluate signed policies
+    Rules->>Risk: Request risk score if not hard-denied
+    Risk-->>Rules: Risk score and rationale summary
+    Rules->>Audit: Write signed decision trace
+    alt Allowed
+        Rules->>Tool: Execute scoped action
+        Tool-->>Audit: Execution result and rollback metadata
+        Tool-->>Agent: Safe result
+    else Sandbox required
+        Rules->>Tool: Execute in sandbox only
+        Tool-->>Audit: Sandbox replay artifact
+        Tool-->>Agent: Sandbox result
+    else Approval required
+        Rules-->>Agent: Approval request ID
+    else Denied or escalated
+        Rules-->>Agent: Denial or escalation reason
+    end

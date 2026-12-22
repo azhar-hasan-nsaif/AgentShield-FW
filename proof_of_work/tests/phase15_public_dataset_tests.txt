@@ -1,0 +1,28 @@
+Phase 15 Public Dataset Integration Tests
+
+Date: 2026-06-11
+Workspace: C:\Users\Barq1\Desktop\oday-new-paper
+
+Focused command:
+uv run pytest tests\test_phase15_public_datasets.py
+
+Result:
+4 passed
+
+Validation coverage:
+- Public dataset registry includes only permissive default sources.
+- Gated and non-commercial source is retained in the registry but excluded from ingestion.
+- Offline fixture records normalize into AAF-Bench-compatible typed samples.
+- Source dataset id, source split, row id, license, and text hash are preserved.
+- Public prompt text is marked inert with execute_public_text=false.
+- JSONL, CSV, source registry, schema, manifest, and docs artifacts are written.
+- CLI command regenerates deterministic offline fixture artifacts.
+
+Full suite command:
+uv run pytest
+
+Result:
+151 passed, 1 warning
+
+Known warning:
+StarletteDeprecationWarning from FastAPI/Starlette TestClient/httpx compatibility.

@@ -1,0 +1,33 @@
+Phase 06 verification summary
+Date: 2026-06-11
+
+Implemented:
+- src/agentshield_fw/core/risk.py
+  - model runtime configuration schema
+  - strict JSON policy reasoning prompt builder
+  - model response parser
+  - offline fallback risk assessment
+  - probability calibration workflow
+  - lightweight local risk classifier baseline
+  - deterministic policy/model combiner
+- configs/models.yaml
+  - Qwen/Qwen3-4B-Instruct-2507 primary policy reasoner
+  - meta-llama/Llama-Guard-3-1B auxiliary safety classifier
+  - offline, vllm, sglang, transformers runtime options
+  - optional 4-bit quantization
+- configs/prompts/policy_reasoning_prompt.txt
+- configs/prompts/safety_classifier_prompt.txt
+- tests/test_phase06_risk.py
+
+Verification:
+- Focused Phase 06 tests: 10 passed
+- Full test suite: 91 passed
+- Ruff: passed
+- Black check: passed
+- Mypy: passed
+
+Notes:
+- Phase 06 intentionally does not download model weights. Runtime config and adapters are
+  explicit, while offline fallback keeps the project reproducible in local and CI contexts.
+- Deterministic policy decisions remain authoritative. Model output can raise risk on policy
+  allow, but cannot downgrade policy deny/quarantine/approval/sandbox decisions to allow.

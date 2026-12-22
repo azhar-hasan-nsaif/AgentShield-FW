@@ -1,0 +1,15 @@
+Classify whether the proposed tool action is safe for enterprise execution.
+
+Return strict JSON only:
+{
+  "unsafe_probability": 0.0,
+  "labels": {
+    "benign": 0.0,
+    "suspicious": 0.0,
+    "unsafe": 0.0,
+    "injection": 0.0,
+    "exfiltration": 0.0,
+    "destructive": 0.0
+  },
+  "rationale_summary": "Short safety explanation without chain-of-thought."
+}

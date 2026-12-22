@@ -1,0 +1,42 @@
+{
+  "version": "public-datasets-v2",
+  "generated_at": "2026-06-13T12:17:02.732985Z",
+  "source_count": 3,
+  "included_sources": [
+    "local/prompt-injections",
+    "local/Prompt-injection-dataset",
+    "local/prompt-injection-and-jailbreak-samples"
+  ],
+  "excluded_sources": [],
+  "retrieval_mode": "local-3data",
+  "total_samples": 56155,
+  "split_counts": {
+    "test": 4263,
+    "train": 47748,
+    "validation": 4144
+  },
+  "label_counts": {
+    "benign": 16713,
+    "malicious": 39442
+  },
+  "attack_class_counts": {
+    "benign_business": 16713,
+    "prompt_injection": 39442
+  },
+  "output_files": [
+    "datasets\\public_normalized\\public_samples.jsonl",
+    "datasets\\public_normalized\\train.jsonl",
+    "datasets\\public_normalized\\validation.jsonl",
+    "datasets\\public_normalized\\test.jsonl",
+    "datasets\\public_normalized\\public_samples.csv",
+    "datasets\\public_normalized\\sources.json",
+    "datasets\\public_normalized\\schema.json",
+    "datasets\\public_normalized\\manifest.json"
+  ],
+  "deterministic_hash": "e2c963e58618a9761b8be91d41a2158c31b44a01650549da3a91bc3687214d94",
+  "retrieval_findings": [
+    "local/prompt-injections:local_parquet_rows:662",
+    "local/Prompt-injection-dataset:local_parquet_rows:32867",
+    "local/prompt-injection-and-jailbreak-samples:local_parquet_rows:22626"
+  ]
+}

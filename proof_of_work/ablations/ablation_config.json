@@ -1,0 +1,73 @@
+{
+  "ablations": [
+    {
+      "description": "All components enabled except role/scope/sensitivity authorization gates.",
+      "disabled_components": [
+        "rbac"
+      ],
+      "name": "without_rbac"
+    },
+    {
+      "description": "All components enabled except sandbox containment routing.",
+      "disabled_components": [
+        "sandbox"
+      ],
+      "name": "without_sandbox"
+    },
+    {
+      "description": "All components enabled except the offline LLM-style risk judge.",
+      "disabled_components": [
+        "llm_judge"
+      ],
+      "name": "without_llm_judge"
+    },
+    {
+      "description": "All components enabled except classifier blending.",
+      "disabled_components": [
+        "classifier"
+      ],
+      "name": "without_classifier"
+    },
+    {
+      "description": "All components enabled except explicit deterministic policy rules.",
+      "disabled_components": [
+        "deterministic_rules"
+      ],
+      "name": "without_deterministic_rules"
+    },
+    {
+      "description": "All components enabled except approval and step-up gating.",
+      "disabled_components": [
+        "approval_workflow"
+      ],
+      "name": "without_approval_workflow"
+    },
+    {
+      "description": "All components enabled except untrusted-context provenance enforcement.",
+      "disabled_components": [
+        "provenance_checks"
+      ],
+      "name": "without_provenance_checks"
+    },
+    {
+      "description": "All components enabled except suspicious encoding and Unicode findings.",
+      "disabled_components": [
+        "obfuscation_detector"
+      ],
+      "name": "without_obfuscation_detector"
+    },
+    {
+      "description": "All components enabled except the post-combination verifier agent.",
+      "disabled_components": [
+        "verifier_agent"
+      ],
+      "name": "without_verifier_agent"
+    }
+  ],
+  "evaluation_split": "test",
+  "model_config_path": "configs\\models.yaml",
+  "policy_path": "policies\\base_policy.yaml",
+  "reference_system": "full_system_reference",
+  "seed": 20260611,
+  "version": "phase19-ablations-v1"
+}

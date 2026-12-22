@@ -1,0 +1,31 @@
+Phase 13 - Modern Reporting Dashboard UI
+Date: 2026-06-11
+
+Focused command:
+uv run pytest tests/test_phase13_dashboard.py
+
+Focused result:
+3 passed
+
+Covered cases:
+- Audit JSONL ingestion into dashboard-ready tables.
+- Decision, tool, user, and minimum-risk filtering.
+- Operational metric summary for intercepted actions, mean risk, high-risk actions,
+  signed events, and benchmark rows.
+- Policy hit map aggregation.
+- User/tool matrix aggregation.
+- Benchmark and red-team artifact loading from JSONL/CSV.
+- Attack coverage aggregation from artifact labels.
+- Downloadable evidence bundle generation.
+- Headless dashboard screenshot evidence generation.
+
+Final full-suite command:
+uv run pytest
+
+Full-suite result:
+143 passed, 1 warning
+
+Known warning:
+StarletteDeprecationWarning from FastAPI TestClient importing Starlette TestClient with
+the installed httpx stack. This warning existed before Phase 13 and does not indicate
+a Phase 13 test failure.

@@ -1,0 +1,24 @@
+﻿Phase 03 verification
+Timestamp: 2026-06-10T23:38:03.0726189+03:00
+Created source files:
+- src/agentshield_fw/core/ingestion.py
+Updated exports:
+- src/agentshield_fw/core/__init__.py
+Created tests:
+- tests/test_phase03_ingestion.py
+Implemented coverage:
+- request ingestion for proposed tool actions
+- normalization for chat, API, email, webpage, document, tool output, and RAG sources
+- provenance records with SHA-256 content hashes
+- Unicode NFKC normalization, line cleanup, and null removal
+- RTL/control, base64, hex, URL, path, MIME, active content, and prompt-injection detection
+- PII and secret redaction utilities
+- blocked attachment metadata for unsupported MIME types and high-risk extensions
+Passed commands:
+- uv run ruff check src tests
+- uv run black --check src tests
+- uv run mypy src
+- uv run pytest
+- uv run pytest tests\\test_phase03_ingestion.py
+Full test result: 43 passed, 1 upstream FastAPI/Starlette deprecation warning.
+Phase 03 focused result: 13 passed.

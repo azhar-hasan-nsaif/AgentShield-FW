@@ -1,0 +1,9 @@
+Phase 21 Security Hardening verification (phase21-security-v1)
+Controls passing: 14 / 14
+Bandit findings: 0
+pip-audit vulnerable dependency findings: 0
+Dependency inventory entries: 131
+Focused Phase 21 tests: 8 passed
+Touched phase regression tests: 71 passed
+Full suite: 182 passed
+Ruff changed-file checks: passed

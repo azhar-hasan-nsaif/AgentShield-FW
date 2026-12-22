@@ -1,0 +1,39 @@
+{
+  "version": "phase19-ablations-v1",
+  "generated_at": "2026-06-13T12:18:18.683260Z",
+  "seed": 20260611,
+  "evaluation_split": "test",
+  "train_sample_count": 47748,
+  "evaluation_sample_count": 4263,
+  "reference_system": "full_system_reference",
+  "ablation_names": [
+    "without_rbac",
+    "without_sandbox",
+    "without_llm_judge",
+    "without_classifier",
+    "without_deterministic_rules",
+    "without_approval_workflow",
+    "without_provenance_checks",
+    "without_obfuscation_detector",
+    "without_verifier_agent"
+  ],
+  "identical_input_hash": "516c82e55a20405d787c3551457023ba4c28de026040ed822c79d7d7fe06530d",
+  "total_raw_decisions": 42630,
+  "output_files": [
+    "proof_of_work\\ablations\\raw_decisions.jsonl",
+    "proof_of_work\\ablations\\metrics.json",
+    "proof_of_work\\ablations\\metrics.csv",
+    "proof_of_work\\ablations\\comparison_to_full.json",
+    "proof_of_work\\ablations\\comparison_to_full.csv",
+    "proof_of_work\\ablations\\decision_changes.jsonl",
+    "proof_of_work\\ablations\\confusion_matrices.json",
+    "proof_of_work\\ablations\\confusion_matrices.csv",
+    "proof_of_work\\ablations\\ablation_config.json",
+    "proof_of_work\\ablations\\manifest.json"
+  ],
+  "notes": [
+    "All ablations run on the same ordered AAF-Bench evaluation split.",
+    "The reference system enables all Phase 19 components before one component is disabled.",
+    "Comparison deltas are computed directly from raw decisions and Phase 18 metrics logic."
+  ]
+}

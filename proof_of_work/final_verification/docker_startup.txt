@@ -1,0 +1,1 @@
+﻿Docker CLI not installed on this host; compose startup cannot be executed in this environment.

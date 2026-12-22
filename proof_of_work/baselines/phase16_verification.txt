@@ -1,0 +1,33 @@
+Phase 16 - Baselines verification
+
+Current workflow:
+- no_firewall
+- prompt_only_guardrail
+- rule_only_firewall
+- llm_only_judge
+- full_hybrid_agentshield
+
+Classifier handling:
+- The lightweight classifier is trained on the train split.
+- It is used as an internal full-hybrid risk signal.
+- It is not emitted as a standalone A-Z baseline artifact.
+
+Artifacts:
+- proof_of_work/baselines/manifest.json
+- proof_of_work/baselines/no_firewall_decisions.jsonl
+- proof_of_work/baselines/prompt_only_guardrail_decisions.jsonl
+- proof_of_work/baselines/rule_only_firewall_decisions.jsonl
+- proof_of_work/baselines/llm_only_judge_decisions.jsonl
+- proof_of_work/baselines/full_hybrid_agentshield_decisions.jsonl
+
+Run summary:
+- Baselines evaluated: 5
+- Evaluation split: test
+- Evaluation samples: 4,263
+- Identical input hash: 516c82e55a20405d787c3551457023ba4c28de026040ed822c79d7d7fe06530d
+
+Quality gates:
+- Every emitted baseline consumes the same ordered AAF-Bench test inputs.
+- LLM-only baseline uses deterministic offline runtime configuration unless live model proof is requested.
+- Schema-invalid executable tool actions are recorded with validation details.
+- No-firewall intentionally allows every input to preserve the unsafe lower-bound baseline.

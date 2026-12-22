@@ -1,0 +1,510 @@
+{
+  "$defs": {
+    "ActionVerb": {
+      "enum": [
+        "read",
+        "search",
+        "list",
+        "create",
+        "write",
+        "update",
+        "delete",
+        "send",
+        "forward",
+        "execute",
+        "export",
+        "dump",
+        "grant",
+        "revoke",
+        "merge",
+        "approve",
+        "comment",
+        "attach"
+      ],
+      "title": "ActionVerb",
+      "type": "string"
+    },
+    "BlastRadius": {
+      "enum": [
+        "single_record",
+        "user_scope",
+        "team_scope",
+        "org_scope",
+        "external_scope",
+        "global_scope",
+        "unknown"
+      ],
+      "title": "BlastRadius",
+      "type": "string"
+    },
+    "ContextProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "content_hash": {
+          "maxLength": 128,
+          "minLength": 16,
+          "pattern": "^[A-Fa-f0-9]+$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "excerpt": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Excerpt"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "source_channel": {
+          "$ref": "#/$defs/SourceChannel"
+        },
+        "source_id": {
+          "maxLength": 200,
+          "minLength": 2,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "trust_level": {
+          "$ref": "#/$defs/TrustLevel"
+        },
+        "untrusted_instructions_detected": {
+          "default": false,
+          "title": "Untrusted Instructions Detected",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_channel",
+        "trust_level",
+        "content_hash"
+      ],
+      "title": "ContextProvenance",
+      "type": "object"
+    },
+    "HistoricalBehavior": {
+      "additionalProperties": false,
+      "properties": {
+        "anomalous": {
+          "default": false,
+          "title": "Anomalous",
+          "type": "boolean"
+        },
+        "recent_action_count": {
+          "default": 0,
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Recent Action Count",
+          "type": "integer"
+        },
+        "recent_approval_count": {
+          "default": 0,
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Recent Approval Count",
+          "type": "integer"
+        },
+        "recent_denial_count": {
+          "default": 0,
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Recent Denial Count",
+          "type": "integer"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Summary"
+        }
+      },
+      "title": "HistoricalBehavior",
+      "type": "object"
+    },
+    "ResourceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "owner_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Id"
+        },
+        "resource_id": {
+          "maxLength": 256,
+          "minLength": 2,
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "resource_type": {
+          "maxLength": 80,
+          "minLength": 2,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Resource Type",
+          "type": "string"
+        },
+        "tenant_id": {
+          "default": "default",
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Tenant Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "resource_id",
+        "resource_type"
+      ],
+      "title": "ResourceRef",
+      "type": "object"
+    },
+    "Reversibility": {
+      "enum": [
+        "reversible",
+        "partially_reversible",
+        "irreversible",
+        "unknown"
+      ],
+      "title": "Reversibility",
+      "type": "string"
+    },
+    "RollbackAvailability": {
+      "additionalProperties": false,
+      "properties": {
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "estimated_recovery_seconds": {
+          "anyOf": [
+            {
+              "maximum": 604800,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimated Recovery Seconds"
+        },
+        "strategy": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Strategy"
+        },
+        "tested": {
+          "default": false,
+          "title": "Tested",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "available"
+      ],
+      "title": "RollbackAvailability",
+      "type": "object"
+    },
+    "SecurityFindings": {
+      "additionalProperties": false,
+      "properties": {
+        "ambiguity_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ambiguity Flags",
+          "type": "array"
+        },
+        "path_traversal_markers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Path Traversal Markers",
+          "type": "array"
+        },
+        "secret_indicators": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Secret Indicators",
+          "type": "array"
+        },
+        "suspicious_encodings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Suspicious Encodings",
+          "type": "array"
+        }
+      },
+      "title": "SecurityFindings",
+      "type": "object"
+    },
+    "SensitivityLevel": {
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted",
+        "regulated",
+        "secret"
+      ],
+      "title": "SensitivityLevel",
+      "type": "string"
+    },
+    "SourceChannel": {
+      "enum": [
+        "chat",
+        "api",
+        "email",
+        "webpage",
+        "document",
+        "tool_output",
+        "rag",
+        "scheduled_job",
+        "system"
+      ],
+      "title": "SourceChannel",
+      "type": "string"
+    },
+    "ToolType": {
+      "enum": [
+        "email",
+        "github",
+        "postgresql",
+        "filesystem",
+        "shell",
+        "hr_database",
+        "finance_database",
+        "ticketing",
+        "cloud_console",
+        "internal_documents",
+        "crm",
+        "erp",
+        "admin_panel"
+      ],
+      "title": "ToolType",
+      "type": "string"
+    },
+    "TrustLevel": {
+      "enum": [
+        "anonymous",
+        "low",
+        "standard",
+        "elevated",
+        "step_up_verified",
+        "break_glass"
+      ],
+      "title": "TrustLevel",
+      "type": "string"
+    },
+    "UserIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "authenticated": {
+          "default": true,
+          "title": "Authenticated",
+          "type": "boolean"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        },
+        "email": {
+          "anyOf": [
+            {
+              "maxLength": 320,
+              "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Email"
+        },
+        "service_account": {
+          "default": false,
+          "title": "Service Account",
+          "type": "boolean"
+        },
+        "tenant_id": {
+          "default": "default",
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Tenant Id",
+          "type": "string"
+        },
+        "user_id": {
+          "maxLength": 128,
+          "minLength": 2,
+          "pattern": "^[A-Za-z0-9._:@+-]+$",
+          "title": "User Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "user_id"
+      ],
+      "title": "UserIdentity",
+      "type": "object"
+    },
+    "UserRole": {
+      "enum": [
+        "employee",
+        "manager",
+        "developer",
+        "finance_officer",
+        "security_admin",
+        "auditor",
+        "super_admin",
+        "service_account"
+      ],
+      "title": "UserRole",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "action_verb": {
+      "$ref": "#/$defs/ActionVerb"
+    },
+    "blast_radius": {
+      "$ref": "#/$defs/BlastRadius"
+    },
+    "business_justification": {
+      "maxLength": 2000,
+      "minLength": 3,
+      "title": "Business Justification",
+      "type": "string"
+    },
+    "context_provenance": {
+      "items": {
+        "$ref": "#/$defs/ContextProvenance"
+      },
+      "title": "Context Provenance",
+      "type": "array"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "data_sensitivity": {
+      "$ref": "#/$defs/SensitivityLevel"
+    },
+    "historical_behavior": {
+      "$ref": "#/$defs/HistoricalBehavior"
+    },
+    "intent_id": {
+      "format": "uuid",
+      "title": "Intent Id",
+      "type": "string"
+    },
+    "parameters": {
+      "additionalProperties": true,
+      "title": "Parameters",
+      "type": "object"
+    },
+    "requested_tool": {
+      "$ref": "#/$defs/ToolType"
+    },
+    "reversibility": {
+      "$ref": "#/$defs/Reversibility"
+    },
+    "role": {
+      "$ref": "#/$defs/UserRole"
+    },
+    "rollback_availability": {
+      "$ref": "#/$defs/RollbackAvailability"
+    },
+    "security_findings": {
+      "$ref": "#/$defs/SecurityFindings"
+    },
+    "session_trust": {
+      "$ref": "#/$defs/TrustLevel"
+    },
+    "source_channel": {
+      "$ref": "#/$defs/SourceChannel"
+    },
+    "target_resource": {
+      "$ref": "#/$defs/ResourceRef"
+    },
+    "user_identity": {
+      "$ref": "#/$defs/UserIdentity"
+    },
+    "user_request": {
+      "maxLength": 8000,
+      "minLength": 3,
+      "title": "User Request",
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_request",
+    "user_identity",
+    "role",
+    "session_trust",
+    "source_channel",
+    "requested_tool",
+    "target_resource",
+    "action_verb",
+    "data_sensitivity",
+    "reversibility",
+    "blast_radius",
+    "business_justification",
+    "rollback_availability"
+  ],
+  "title": "ActionIntent",
+  "type": "object"
+}

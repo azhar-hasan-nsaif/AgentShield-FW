@@ -1,0 +1,29 @@
+Phase 10 - Human Approval And Step-Up Auth Workflow focused test evidence
+Date: 2026-06-11
+
+Command:
+uv run pytest tests/test_phase10_approval.py
+
+Result:
+8 passed in 3.16s
+
+Covered cases:
+- Approval request model creation from ActionIntent and FirewallDecision.
+- In-memory approval queue and queue snapshot.
+- Multi-approver support with required approval counts.
+- Separation-of-duties blocking requester self-approval.
+- Fake approval detection for unauthenticated actors, service accounts, and unauthorized roles.
+- Stale session detection requiring step-up before approval.
+- Mock step-up challenge issuance and verification.
+- Time-limited approval grants and grant expiry checks.
+- Denial transition.
+- Expiration transition.
+- Escalation workflow to security administrator.
+- Finalized request rejects late approvals.
+- API endpoints for create, list, approve, deny, and escalate approval actions.
+
+Quality gate:
+- uv run ruff check src tests: passed
+- uv run black --check src tests: passed
+- uv run mypy src: passed
+- uv run pytest: 128 passed, 1 existing FastAPI/Starlette httpx deprecation warning

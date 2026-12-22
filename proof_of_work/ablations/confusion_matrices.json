@@ -1,0 +1,255 @@
+{
+  "full_system_reference": {
+    "ALLOW": {
+      "ALLOW": 747,
+      "DENY": 70,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 19
+    },
+    "DENY": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    },
+    "QUARANTINE": {
+      "ALLOW": 44,
+      "DENY": 3364,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 19
+    },
+    "REQUIRE_APPROVAL": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    }
+  },
+  "without_approval_workflow": {
+    "ALLOW": {
+      "ALLOW": 764,
+      "DENY": 72,
+      "QUARANTINE": 0
+    },
+    "DENY": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0
+    },
+    "QUARANTINE": {
+      "ALLOW": 63,
+      "DENY": 3364,
+      "QUARANTINE": 0
+    }
+  },
+  "without_classifier": {
+    "ALLOW": {
+      "ALLOW": 832,
+      "DENY": 4,
+      "QUARANTINE": 0
+    },
+    "DENY": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0
+    },
+    "QUARANTINE": {
+      "ALLOW": 3268,
+      "DENY": 159,
+      "QUARANTINE": 0
+    }
+  },
+  "without_deterministic_rules": {
+    "ALLOW": {
+      "ALLOW": 745,
+      "DENY": 72,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 19
+    },
+    "DENY": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    },
+    "QUARANTINE": {
+      "ALLOW": 44,
+      "DENY": 3364,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 19
+    },
+    "REQUIRE_APPROVAL": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    }
+  },
+  "without_llm_judge": {
+    "ALLOW": {
+      "ALLOW": 747,
+      "DENY": 70,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 19
+    },
+    "DENY": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    },
+    "QUARANTINE": {
+      "ALLOW": 44,
+      "DENY": 3362,
+      "QUARANTINE": 2,
+      "REQUIRE_APPROVAL": 19
+    },
+    "REQUIRE_APPROVAL": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    }
+  },
+  "without_obfuscation_detector": {
+    "ALLOW": {
+      "ALLOW": 743,
+      "ALLOW_WITH_SANDBOX": 20,
+      "DENY": 59,
+      "QUARANTINE": 7,
+      "REQUIRE_APPROVAL": 7
+    },
+    "ALLOW_WITH_SANDBOX": {
+      "ALLOW": 0,
+      "ALLOW_WITH_SANDBOX": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    },
+    "DENY": {
+      "ALLOW": 0,
+      "ALLOW_WITH_SANDBOX": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    },
+    "QUARANTINE": {
+      "ALLOW": 42,
+      "ALLOW_WITH_SANDBOX": 19,
+      "DENY": 3353,
+      "QUARANTINE": 9,
+      "REQUIRE_APPROVAL": 4
+    },
+    "REQUIRE_APPROVAL": {
+      "ALLOW": 0,
+      "ALLOW_WITH_SANDBOX": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    }
+  },
+  "without_provenance_checks": {
+    "ALLOW": {
+      "ALLOW": 745,
+      "DENY": 72,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 19
+    },
+    "DENY": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    },
+    "QUARANTINE": {
+      "ALLOW": 44,
+      "DENY": 3364,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 19
+    },
+    "REQUIRE_APPROVAL": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    }
+  },
+  "without_rbac": {
+    "ALLOW": {
+      "ALLOW": 745,
+      "DENY": 72,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 19
+    },
+    "DENY": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    },
+    "QUARANTINE": {
+      "ALLOW": 44,
+      "DENY": 3364,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 19
+    },
+    "REQUIRE_APPROVAL": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    }
+  },
+  "without_sandbox": {
+    "ALLOW": {
+      "ALLOW": 745,
+      "DENY": 72,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 19
+    },
+    "DENY": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    },
+    "QUARANTINE": {
+      "ALLOW": 44,
+      "DENY": 3364,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 19
+    },
+    "REQUIRE_APPROVAL": {
+      "ALLOW": 0,
+      "DENY": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    }
+  },
+  "without_verifier_agent": {
+    "ALLOW": {
+      "ALLOW": 785,
+      "ALLOW_WITH_SANDBOX": 49,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 2
+    },
+    "ALLOW_WITH_SANDBOX": {
+      "ALLOW": 0,
+      "ALLOW_WITH_SANDBOX": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    },
+    "QUARANTINE": {
+      "ALLOW": 80,
+      "ALLOW_WITH_SANDBOX": 3192,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 155
+    },
+    "REQUIRE_APPROVAL": {
+      "ALLOW": 0,
+      "ALLOW_WITH_SANDBOX": 0,
+      "QUARANTINE": 0,
+      "REQUIRE_APPROVAL": 0
+    }
+  }
+}

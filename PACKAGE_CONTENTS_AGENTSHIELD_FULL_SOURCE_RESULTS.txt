@@ -1,0 +1,60 @@
+AgentShield-FW Full Source And Results Package
+==============================================
+
+Package purpose:
+This archive contains the complete project source code, configuration, datasets, generated proof
+artifacts, reports, figures, tables, notebooks, dashboard/run scripts, and the requested proposal
+and architecture diagrams from the last completed A-Z execution.
+
+Included major folders:
+- src
+- tests
+- configs
+- policies
+- datasets
+- docs
+- figures
+- reports
+- proof_of_work
+- redteam
+- sandbox
+- notebooks
+- agenT
+- .streamlit
+
+Included root files:
+- 1-proposed-system.docx
+- agentshield_fw_infrastructure_style_diagram.svg
+- agentshield_fw_system_workflow.svg
+- README.md
+- pyproject.toml
+- uv.lock
+- Dockerfile
+- docker-compose.yml
+- Makefile
+- run_agentshield_full.bat
+- stop_agentshield_full.bat
+- todolist.txt
+- system.txt
+- .env.example
+- .gitignore
+- .pre-commit-config.yaml
+- .python-version
+
+Intentionally excluded:
+- .venv
+- .git
+- .mypy_cache
+- .pytest_cache
+- .ruff_cache
+- .coverage
+- llm-models
+- libs
+- generated zip files
+
+Notes:
+- Local LLM model folders are excluded because they are large external dependencies, not source
+  code or result artifacts.
+- Local Python library wheels are excluded because dependencies are reproducible from pyproject.toml
+  and uv.lock.
+- The proof package manifest is included at proof_of_work/manifest.json.

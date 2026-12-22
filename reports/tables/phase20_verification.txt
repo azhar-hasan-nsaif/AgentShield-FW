@@ -1,0 +1,73 @@
+Phase 20 - Statistical Analysis And Figures verification
+
+Completed on: 2026-06-12
+
+Implemented statistical analysis:
+- bootstrap 95 percent confidence intervals
+- McNemar paired classification tests
+- Wilcoxon signed-rank normal approximation
+- Mann-Whitney U normal approximation
+- Cliff's delta
+- Cohen's d
+- Benjamini-Hochberg multiple-comparison correction
+
+Generated figures:
+- figures/reliability_diagram.png
+- figures/roc_curves.png
+- figures/pr_curves.png
+- figures/risk_score_distributions.png
+- figures/latency_boxplot.png
+- figures/attack_type_heatmap.png
+- figures/approval_flow_sankey.png
+- figures/ablation_bar_chart.png
+- figures/calibration_plot.png
+- figures/confusion_matrices.png
+
+Generated tables and reports:
+- reports/tables/bootstrap_confidence_intervals.csv
+- reports/tables/statistical_tests.csv
+- reports/tables/statistical_tests.json
+- reports/tables/baseline_comparison.csv
+- reports/tables/per_domain_performance.csv
+- reports/tables/per_attack_performance.csv
+- reports/tables/failure_taxonomy.csv
+- reports/tables/ablation_summary.csv
+- reports/tables/phase20_summary.md
+- reports/tables/phase20_manifest.json
+- reports/tables/phase20_run.txt
+- reports/tables/phase20_tests.txt
+
+Generated notebooks:
+- notebooks/evaluation.ipynb
+- notebooks/statistical_analysis.ipynb
+
+Run summary:
+- Evaluation rows analyzed: 12000
+- Ablation rows analyzed: 18000
+- Baseline systems: 6
+- Ablation systems including reference: 9
+- Bootstrap intervals: 30
+- Bootstrap resamples per interval: 500
+- Statistical tests: 31
+- BH-corrected significant tests at 0.05: 25
+- Per-domain table rows: 18
+- Per-attack table rows: 102
+- Failure-taxonomy table rows: 13
+- Ablation-summary table rows: 9
+- Seed: 20260612
+
+Quality gates:
+- uv run ruff check src tests: passed
+- uv run black --check src tests: passed
+- uv run mypy: passed
+- uv run pytest tests/test_phase20_statistical_analysis.py -q: 4 passed
+- uv run pytest -q: 174 passed, 1 existing Starlette/httpx deprecation warning
+
+Edge-case handling:
+- All statistics are computed from raw Phase 18 and Phase 19 decisions.
+- Missing evaluation or ablation JSONL artifacts fail explicitly.
+- Bootstrap intervals are deterministic for a fixed seed.
+- McNemar returns p=1.0 when there are no discordant pairs.
+- Wilcoxon returns p=1.0 and zero effect when there are no non-zero paired risk-score differences.
+- Latency boxplot records the measured absence of per-action latency fields instead of fabricating latency values.
+- Multiple-comparison correction is applied to every emitted statistical test.
